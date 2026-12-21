@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عقود بيع وإيجار</title>
+<meta name="claude:search" content="أداة لملء عقد بيع وشراء عقار وعقد إيجار شقة أو بيت بشعار شركة عقارات، على ورقة بحجم A4 بإطار أنيق. تكتب الأسماء والمشروع ورقم الوحدة والتاريخ والمبالغ بالعربي، والحقول الفارغة تطلع خطوط منقطة. تقدر تحوّل العقد للإنكليزي أو للكردي السوراني، وتطبعه أو تحفظه أو تشاركه. Real estate sale and lease contract generator, A4 printable, Arabic, English, Kurdish Sorani.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Literata:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2efea,#16120e);--panel:light-dark(#ffffff,#211b15);--ink:light-dark(#14161a,#ece6de);--mute:light-dark(#5f5a54,#a99f94);--line:light-dark(#ddd5ca,#3a3026);--acc:#7a4a0a;--acc2:light-dark(#7a4a0a,#e0b070);--soft:light-dark(#f3ebe0,#2a2118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:18px 16px 0}
+.wrap{max-width:1300px;margin:0 auto}
+h1{font:700 clamp(26px,4vw,40px)/1.1 "Noto Naskh Arabic",serif;margin:0 0 6px}
+header p{margin:0 0 14px;opacity:.9;max-width:70ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:0;background:rgba(255,255,255,.14);color:#fff;font:600 16px "Noto Sans Arabic",sans-serif;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:20px;padding:20px 16px 40px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start}
+@media(min-width:961px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font-weight:700;color:var(--acc2);margin-bottom:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:13.5px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:3px;font:16px "Noto Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #c8954a;outline-offset:1px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:600 15px "Noto Sans Arabic",sans-serif;padding:8px 14px;min-height:40px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.act{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px "Noto Sans Arabic",sans-serif;padding:9px 14px;min-height:44px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.act.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.act svg{width:18px;height:18px}
+.grow{flex:1}
+#ovBox{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:14px}
+#ovBox h3{margin:0 0 4px;font-size:15px}
+#ovBox p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+#fitNote{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+#box{position:relative;margin:0 auto}
+#box .sheet{position:absolute;top:0;left:0;transform-origin:0 0;box-shadow:0 4px 30px rgba(0,0,0,.16)}
+#toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:92vw;background:#14161a;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:none}
+dialog{border:0;border-radius:14px;padding:20px;max-width:440px;width:92vw;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px}
+dialog .row{display:grid;gap:8px;margin-top:12px}
+dialog .act{justify-content:center;width:100%;text-decoration:none}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{
+  html,body{background:#fff!important;margin:0}
+  header,aside,.bar,#ovBox,#toast,#fitNote{display:none!important}
+  main{display:block;padding:0;margin:0;max-width:none}
+  #box{width:auto!important;height:auto!important;margin:0}
+  #box .sheet{position:static;transform:none!important;box-shadow:none}
+}
+</style>
+<style id="sheetCss">
+@page{size:A4;margin:0}
+.sheet{width:210mm;height:297mm;position:relative;background:#fff;color:#1d1712;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet.long{height:auto;min-height:297mm}
+.sheet .frame{position:absolute;inset:7mm;border:1.4pt solid #7a4a0a;pointer-events:none}
+.sheet .frame::before{content:"";position:absolute;inset:1.6mm;border:.5pt solid #b98d55}
+.sheet .frame i{position:absolute;width:3.6mm;height:3.6mm;background:#7a4a0a;transform:rotate(45deg);outline:1.2mm solid #fff}
+.sheet .frame i:nth-child(1){top:-1.9mm;right:-1.9mm}.sheet .frame i:nth-child(2){top:-1.9mm;left:-1.9mm}
+.sheet .frame i:nth-child(3){bottom:-1.9mm;right:-1.9mm}.sheet .frame i:nth-child(4){bottom:-1.9mm;left:-1.9mm}
+.sheet .frame b{position:absolute;left:50%;width:2.4mm;height:2.4mm;margin-left:-1.2mm;background:#b98d55;transform:rotate(45deg);outline:1mm solid #fff}
+.sheet .frame b:nth-of-type(1){top:-1.3mm}.sheet .frame b:nth-of-type(2){bottom:-1.3mm}
+.sheet .wm{position:absolute;left:50%;top:52%;width:120mm;transform:translate(-50%,-50%);opacity:.05;pointer-events:none}
+.sheet .inner{position:absolute;inset:13mm 15mm 11mm;display:flex;flex-direction:column;font:var(--fs,13px)/1.75 "Noto Naskh Arabic",serif}
+.sheet.long .inner{position:relative;inset:auto;padding:13mm 15mm 11mm;min-height:297mm}
+.sheet[dir=ltr] .inner{font-family:Literata,Georgia,serif;line-height:1.6}
+.sheet .lh{display:flex;align-items:center;justify-content:space-between;gap:4mm;padding-bottom:2.5mm}
+.sheet .lh img{width:34mm;height:auto;display:block}
+.sheet .lh .ttl{text-align:center;flex:1}
+.sheet .lh h2{margin:0;font-size:1.75em;line-height:1.3;color:#3b2408}
+.sheet .lh .sub{margin:0;color:#6d6156;font-size:.85em;text-align:center}
+.sheet .lh .no{width:34mm;font-size:.85em;line-height:1.6;text-align:end}
+.sheet .orn{display:flex;align-items:center;gap:2mm;margin:0 0 3mm}
+.sheet .orn::before,.sheet .orn::after{content:"";flex:1;height:0;border-top:.6pt solid #7a4a0a}
+.sheet .orn span{width:2mm;height:2mm;background:#7a4a0a;transform:rotate(45deg)}
+.sheet .meta{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1mm 6mm;background:#f7f1e8;border:.5pt solid #e2d3bd;border-radius:1.5mm;padding:1.2mm 3mm;margin-bottom:2.6mm;font-size:.95em}
+.sheet .intro{margin:0 0 1.6mm}
+.sheet .parties{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:2.4mm}
+.sheet .party{border:.5pt solid #d9c6aa;border-radius:1.5mm;padding:1.4mm 3mm;line-height:1.65}
+.sheet .party h5{margin:0 0 .5mm;font-size:1em;color:#7a4a0a}
+.sheet .party div{font-size:.95em}
+.sheet h4{margin:2mm 0 .6mm;font-size:1.08em;color:#3b2408;display:flex;align-items:center;gap:2mm}
+.sheet h4::after{content:"";flex:1;border-top:.5pt solid #d9c6aa}
+.sheet p{margin:0 0 1mm;text-align:justify}
+.sheet ol{margin:0;padding:0;list-style:none;counter-reset:c}
+.sheet li{counter-increment:c;position:relative;padding-inline-start:1.9em;margin-bottom:.45mm;text-align:justify}
+.sheet li::before{content:counter(c);position:absolute;inset-inline-start:0;top:.3em;width:1.9em;height:1.9em;line-height:1.9em;border-radius:50%;background:#7a4a0a;color:#fff;font:700 .7em "Noto Sans Arabic",sans-serif;text-align:center}
+.sheet .notes{flex:1 1 auto;min-height:7.2em;display:flex;flex-direction:column;margin-top:2.4mm;border:.5pt solid #d9c6aa;border-radius:1.5mm;padding:1.2mm 3mm 1.5mm;background:#fff}
+.sheet .notes h4{margin:0 0 .4mm}
+.sheet .notes .nl{flex:1;line-height:1.9em;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.9em - 1px),#cdb999 calc(1.9em - 1px),#cdb999 1.9em);white-space:pre-wrap;overflow:hidden;font-weight:600;color:#5a3606}
+.sheet .fill{font-weight:700;color:#5a3606}
+.sheet .blank{display:inline-block;min-width:7.5em;border-bottom:1pt dotted #444;height:1.1em;vertical-align:baseline}
+.sheet .blank.s{min-width:4.5em}
+.sheet .sign{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;padding-top:4mm}
+.sheet .sign div{border-top:.8pt solid #3b2408;padding-top:1mm;font-size:.9em;line-height:1.7}
+.sheet .sign div>b:first-child{display:block;color:#3b2408}
+.sheet .sign .blank.sg{min-width:0;width:100%;display:block;height:6mm}
+.sheet .ft{margin-top:3mm;border-top:1pt solid #7a4a0a;padding-top:1.6mm;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1mm 7mm;color:#7a4a0a;font:600 .95em/1.4 "Noto Sans Arabic",sans-serif}
+.sheet .ft span{direction:ltr;unicode-bidi:isolate;letter-spacing:.3px;white-space:nowrap}
+.sheet .ft svg{width:1.05em;height:1.05em;vertical-align:-.15em;margin-inline-end:1.2mm}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>عقود البيع والإيجار</h1>
+    <p>اكتب التفاصيل بالعربي، والعقد يتعبّى وحده على ورقة A4. الحقل اللي تخليه فارغ يطلع خط منقّط حتى تكتبه بالقلم بعدين.</p>
+    <div class="tabs" role="group" aria-label="نوع العقد">
+      <button id="tSale" aria-pressed="true">عقد بيع وشراء</button>
+      <button id="tRent" aria-pressed="false">عقد إيجار</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside>
+    <form id="f" autocomplete="off">
+      <fieldset>
+        <legend>معلومات العقد</legend>
+        <div class="grid">
+          <label>رقم العقد<input id="no" inputmode="numeric"></label>
+          <label>تاريخ العقد<input id="date" type="date"></label>
+          <label>المدينة<select id="city"></select></label>
+          <label id="cityOtherL" hidden>اسم المدينة<input id="cityOther"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="lg1">الطرف الأول (البائع)</legend>
+        <div class="grid">
+          <label class="full">الاسم الكامل<input id="p1"></label>
+          <label>رقم الهوية<input id="p1id"></label>
+          <label>رقم الهاتف<input id="p1ph" type="tel" dir="ltr"></label>
+          <label class="full">العنوان<input id="p1addr"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend id="lg2">الطرف الثاني (المشتري)</legend>
+        <div class="grid">
+          <label class="full">الاسم الكامل<input id="p2"></label>
+          <label>رقم الهوية<input id="p2id"></label>
+          <label>رقم الهاتف<input id="p2ph" type="tel" dir="ltr"></label>
+          <label class="full">العنوان<input id="p2addr"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>العقار</legend>
+        <div class="grid">
+          <label class="full">اسم المشروع<input id="project"></label>
+          <label>نوع العقار<select id="ptype"></select></label>
+          <label>رقم الشقة / البيت<input id="unit"></label>
+          <label>رقم البناية أو البلوك<input id="building"></label>
+          <label>الطابق<input id="floor"></label>
+          <label>المساحة (م²)<input id="area" inputmode="decimal"></label>
+          <label>عدد الغرف<input id="rooms" inputmode="numeric"></label>
+          <label>رقم القطعة / السند<input id="plot"></label>
+          <label>الأثاث<select id="furn"></select></label>
+        </div>
+      </fieldset>
+      <fieldset id="fsSale">
+        <legend>السعر والدفع والتسليم</legend>
+        <div class="grid">
+          <label>المبلغ الكلي<input id="price" inputmode="decimal"></label>
+          <label>العملة<select id="cur"></select></label>
+          <label>العربون (المقدّم)<input id="advance" inputmode="decimal"></label>
+          <label>المتبقي<input id="remainShow" readonly tabindex="-1" placeholder="يُحسب وحده"></label>
+          <label class="full">دفع المبلغ المتبقي<select id="pay"></select></label>
+          <label>تاريخ التسليم<input id="handover" type="date"></label>
+          <label>الشرط الجزائي<input id="penalty" inputmode="decimal"></label>
+        </div>
+      </fieldset>
+      <fieldset id="fsRent" hidden>
+        <legend>الإيجار والمدة</legend>
+        <div class="grid">
+          <label>الغرض<select id="purpose"></select></label>
+          <label>المدة (بالأشهر)<input id="months" inputmode="numeric"></label>
+          <label>يبدأ من<input id="start" type="date"></label>
+          <label>ينتهي في<input id="end" type="date"></label>
+          <label>الإيجار الشهري<input id="rent" inputmode="decimal"></label>
+          <label>العملة<select id="cur2"></select></label>
+          <label class="full">طريقة الدفع<select id="every"></select></label>
+          <label>مبلغ التأمين<input id="deposit" inputmode="decimal"></label>
+          <label>أقصى تأخير بالدفع (يوم)<input id="late" inputmode="numeric"></label>
+          <label>مدة الإشعار للإنهاء (يوم)<input id="notice" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>عمولة المكتب</legend>
+        <div class="grid">
+          <label>مبلغ العمولة<input id="comm" inputmode="decimal"></label>
+          <label>يدفعها<select id="commBy"></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>ملاحظات</legend>
+        <label>تطلع بمربع الملاحظات بالعقد، والباقي يبقى أسطر فارغة<textarea id="notes" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>الشهود</legend>
+        <div class="grid">
+          <label>الشاهد الأول<input id="w1"></label>
+          <label>الشاهد الثاني<input id="w2"></label>
+        </div>
+      </fieldset>
+      <button type="button" class="act" id="clear" style="width:100%;justify-content:center">مسح كل الحقول</button>
+      <p class="note">هذا نموذج عام. يُفضّل يراجعه محامي قبل التوقيع.</p>
+    </form>
+  </aside>
+
+  <section>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="لغة العقد">
+        <button data-l="ar" aria-pressed="true">عربي</button>
+        <button data-l="en" aria-pressed="false">English</button>
+        <button data-l="ku" aria-pressed="false">کوردی</button>
+      </div>
+      <span class="grow"></span>
+      <button class="act pri" id="bPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>طباعة</button>
+      <button class="act" id="bSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>حفظ الملف</button>
+      <button class="act" id="bShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button>
+    </div>
+    <div id="ovBox" hidden>
+      <h3 id="ovT"></h3>
+      <p id="ovP"></p>
+      <div class="grid" id="ovF"></div>
+    </div>
+    <div id="box"><article class="sheet" id="sheet"></article></div>
+    <p id="fitNote">الورقة بحجم A4 بالضبط (21 × 29.7 سم)</p>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dT"></h3>
+  <p id="dP" style="margin:0;color:var(--mute)"></p>
+  <div class="row" id="dRow"></div>
+  <div class="row"><button class="act" id="dClose">إغلاق</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const LOGO='data:image/png;base64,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';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- choice lists: [arabic, english, kurdish] ---------- */
+const L={
+  city:{erbil:['أربيل','Erbil','هەولێر'],sul:['السليمانية','Sulaymaniyah','سلێمانی'],duhok:['دهوك','Duhok','دهۆک'],bgd:['بغداد','Baghdad','بەغدا'],bsr:['البصرة','Basra','بەسرە'],msl:['الموصل','Mosul','مووسڵ'],krk:['كركوك','Kirkuk','کەرکووک'],njf:['النجف','Najaf','نەجەف'],krb:['كربلاء','Karbala','کەربەلا'],other:['أخرى…','Other','تر']},
+  ptype:{apt:['شقة','apartment','شوقە'],house:['بيت','house','خانوو'],villa:['فيلا','villa','ڤێلا'],shop:['محل تجاري','commercial shop','دوکان'],office:['مكتب','office','نووسینگە'],land:['قطعة أرض','plot of land','پارچە زەوی']},
+  furn:{full:['مؤثث بالكامل','fully furnished','بە تەواوی کەلوپەلدارە'],half:['نصف مؤثث','semi-furnished','نیوە کەلوپەلدارە'],none:['غير مؤثث','unfurnished','بێ کەلوپەلە']},
+  cur:{usd:['دولار أمريكي','US Dollars','دۆلاری ئەمریکی'],iqd:['دينار عراقي','Iraqi Dinars','دیناری عێراقی']},
+  pay:{reg:['نقداً عند نقل الملكية في دائرة التسجيل العقاري','in cash upon transfer of ownership at the Real Estate Registration Office','بە نەختی لە کاتی گواستنەوەی خاوەندارێتی لە فەرمانگەی تۆماری خانووبەرە'],
+       hand:['نقداً عند تسليم العقار','in cash upon handover of the property','بە نەختی لە کاتی ڕادەستکردنی موڵکەکە'],
+       inst:['بأقساط حسب جدول الدفع المرفق بهذا العقد','in installments according to the payment schedule attached to this contract','بە قیست بەپێی خشتەی پارەدانی هاوپێچی ئەم گرێبەستە']},
+  purpose:{home:['السكن','residential use','نیشتەجێبوون'],biz:['الاستخدام التجاري','commercial use','بەکارهێنانی بازرگانی'],office:['مكتب','office use','نووسینگە']},
+  every:{m:['شهرياً مقدماً','monthly in advance','مانگانە پێشوەختە'],q:['كل ثلاثة أشهر مقدماً','every three months in advance','هەر سێ مانگ جارێک پێشوەختە'],h:['كل ستة أشهر مقدماً','every six months in advance','هەر شەش مانگ جارێک پێشوەختە'],y:['سنوياً مقدماً','yearly in advance','ساڵانە پێشوەختە']},
+  commBy:{p2:['الطرف الثاني','the Second Party','لایەنی دووەم'],p1:['الطرف الأول','the First Party','لایەنی یەکەم'],both:['الطرفان مناصفةً','both parties equally','هەردوو لایەن بە یەکسانی']}
+};
+const LI={ar:0,en:1,ku:2};
+const SELS={city:'city',ptype:'ptype',furn:'furn',cur:'cur',cur2:'cur',pay:'pay',purpose:'purpose',every:'every',commBy:'commBy'};
+Object.entries(SELS).forEach(([id,list])=>{$(id).innerHTML='<option value="">—</option>'+Object.entries(L[list]).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')});
+
+const FIELDS=['no','date','city','cityOther','p1','p1id','p1ph','p1addr','p2','p2id','p2ph','p2addr','project','ptype','unit','building','floor','area','rooms','plot','furn','price','cur','advance','pay','handover','penalty','purpose','months','start','end','rent','cur2','every','deposit','late','notice','comm','commBy','notes','w1','w2'];
+const TEXT=['p1','p2','p1addr','p2addr','project','building','cityOther','w1','w2','notes'];
+const TLBL={p1:'الطرف الأول',p2:'الطرف الثاني',p1addr:'عنوان الطرف الأول',p2addr:'عنوان الطرف الثاني',project:'المشروع',building:'البناية / البلوك',cityOther:'المدينة',notes:'الملاحظات',w1:'الشاهد الأول',w2:'الشاهد الثاني'};
+const DATES=['date','handover','start','end'],NUMS=['price','advance','penalty','rent','deposit','area','months','notice','late','comm','rooms'];
+
+let S={type:'sale',lang:'ar',v:{},ov:{en:{},ku:{}}};
+try{const x=JSON.parse(localStorage.getItem('contracts-v1')||'null');if(x&&x.v)S=Object.assign(S,x)}catch(e){}
+
+/* ---------- Arabic → Latin transliteration ---------- */
+const NAMES={'محمد':'Mohammed','أحمد':'Ahmed','احمد':'Ahmed','علي':'Ali','حسن':'Hassan','حسين':'Hussein','عمر':'Omar','عثمان':'Othman','خالد':'Khaled','داود':'Dawood','يوسف':'Yousif','ابراهيم':'Ibrahim','إبراهيم':'Ibrahim','مصطفى':'Mustafa','محمود':'Mahmood','كريم':'Kareem','جاسم':'Jasim','قاسم':'Qasim','عباس':'Abbas','سعد':'Saad','سعيد':'Saeed','زيد':'Zaid','فاطمة':'Fatima','زينب':'Zainab','مريم':'Maryam','نور':'Noor','سارة':'Sara','هدى':'Huda','آمنة':'Amina','رشيد':'Rasheed','صالح':'Salih','طه':'Taha','ياسين':'Yaseen','كاظم':'Kadhim','جعفر':'Jaafar','مهدي':'Mahdi','هادي':'Hadi','نجم':'Najm','شوان':'Shwan','آزاد':'Azad','ئازاد':'Azad','كاوة':'Kawa','دلشاد':'Dilshad','هيمن':'Hemin','بختيار':'Bakhtiyar','سردار':'Sardar','ريبوار':'Rebwar','شيرين':'Shirin','عبد':'Abdul','الله':'Allah','الرحمن':'Al-Rahman','بناية':'Building','بلوك':'Block','برج':'Tower','مجمع':'Complex','سيتي':'City','العراق':'Iraq','أربيل':'Erbil','اربيل':'Erbil','شارع':'Street','حي':'District','منطقة':'Area','محلة':'Mahalla','زقاق':'Alley','دار':'House'};
+const MAP={'ا':'a','أ':'a','إ':'i','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','ى':'a','ء':'','ؤ':'u','ئ':'e','پ':'p','چ':'ch','ژ':'zh','ڤ':'v','ڕ':'r','ڵ':'l','ۆ':'o','ێ':'e','ە':'a','ی':'y','ي':'y','و':'w','،':','};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+function trWord(w){
+  if(NAMES[w])return NAMES[w];
+  let pre='';
+  if(/^ال/.test(w)&&w.length>3){pre='Al-';w=w.slice(2)}
+  if(NAMES[w])return pre+NAMES[w];
+  let o='';const a=[...w];
+  a.forEach((c,i)=>{
+    if(c==='و')o+=i===0?'w':'o';
+    else if(c==='ي'||c==='ی')o+=i===0?'y':(i===a.length-1?'i':'ee');
+    else if(c==='ّ')o+=o.slice(-1);
+    else if(/[\u064B-\u0652]/.test(c)){}
+    else o+=MAP[c]??c;
+  });
+  o=o.replace(/aa+/g,'a').replace(/eee+/g,'ee');
+  return pre+cap(o);
+}
+const translit=s=>s.trim().split(/\s+/).map(trWord).join(' ').replace(/Abdul (\S)/g,'Abdul$1').replace(/AbdulAllah/g,'Abdullah').replace(/AbdulAl-/g,'Abdul ');
+
+/* ---------- value helpers ---------- */
+const AR_M=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const EN_M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const KU_M=['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەممووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
+function fmtDate(s,lang){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return '';
+  const d=+m[3],mo=+m[2]-1,y=m[1];
+  return lang==='en'?`${d} ${EN_M[mo]} ${y}`:lang==='ku'?`${d}ی ${KU_M[mo]}ی ${y}`:`${d} ${AR_M[mo]} ${y}`;
+}
+const toNum=s=>{const n=String(s||'').replace(/[,\s]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));return /^\d+(\.\d+)?$/.test(n)?Number(n):null};
+const fmtNum=s=>{const n=toNum(s);return n==null?String(s):n.toLocaleString('en-US',{maximumFractionDigits:2})};
+function remaining(){const p=toNum(S.v.price),a=toNum(S.v.advance);return p!=null&&a!=null&&p>=a?(p-a).toLocaleString('en-US',{maximumFractionDigits:2}):''}
+
+function raw(k,lang){
+  if(k==='remain')return remaining();
+  const v=(S.v[k]||'').trim();if(!v)return '';
+  if(k==='city'&&v==='other')return raw('cityOther',lang);
+  if(SELS[k])return (L[SELS[k]][v]||[])[LI[lang]]||'';
+  if(DATES.includes(k))return fmtDate(v,lang);
+  if(NUMS.includes(k))return fmtNum(v);
+  if(TEXT.includes(k)){
+    const t=k==='project'?v.replace(/^مشروع\s+/,''):v;
+    if(lang==='ar')return t;
+    const o=S.ov[lang][k];
+    if(o)return o;
+    return lang==='en'&&k!=='notes'?translit(t):t;
+  }
+  return v;
+}
+const F=(lang,short)=>k=>{const r=raw(k,lang);return r?`<b class="fill">${esc(r)}</b>`:`<span class="blank${short?' s':''}"></span>`};
+
+/* ---------- contract templates ---------- */
+const party=(h,f,s,lb)=>`<div class="party"><h5>${h}</h5><div>${lb[0]}: ${f}</div><div>${lb[1]}: ${s[0]} &nbsp; ${lb[2]}: ${s[1]}</div><div>${lb[3]}: ${s[2]}</div></div>`;
+const LB={ar:['الاسم','رقم الهوية','الهاتف','العنوان'],en:['Name','ID No.','Phone','Address'],ku:['ناو','ژمارەی ناسنامە','تەلەفۆن','ناونیشان']};
+const parties=(lang,f,s,h1,h2)=>`<div class="parties">${party(h1,f('p1'),[s('p1id'),s('p1ph'),f('p1addr')],LB[lang])}${party(h2,f('p2'),[s('p2id'),s('p2ph'),f('p2addr')],LB[lang])}</div>`;
+
+const T={
+sale:{
+ ar:(f,s)=>({dir:'rtl',lang:'ar',title:'عقد بيع وشراء عقار',sub:'حُرّر هذا العقد بين الطرفين المذكورين أدناه',
+  meta:[['رقم العقد',s('no')],['التاريخ',f('date')],['المكان',f('city')]],
+  body:`<p class="intro">إنه في يوم ${f('date')} تم الاتفاق بين كل من:</p>
+  ${parties('ar',f,s,'الطرف الأول (البائع)','الطرف الثاني (المشتري)')}
+  <h4>وصف العقار</h4>
+  <p>يملك الطرف الأول ${f('ptype')} رقم ${s('unit')} في الطابق ${s('floor')} من البناية / البلوك ${s('building')} ضمن مشروع ${f('project')} الكائن في ${f('city')}، والمسجّل بالقطعة / السند رقم ${s('plot')}، بمساحة ${s('area')} م² ويتكون من ${s('rooms')} غرف، وهو ${f('furn')}. ويرغب الطرف الثاني بشرائه، وقد اتفق الطرفان وهما بكامل الأهلية القانونية على ما يلي:</p>
+  <h4>بنود العقد</h4><ol>
+  <li>باع الطرف الأول إلى الطرف الثاني العقار الموصوف أعلاه بمبلغ إجمالي قدره ${f('price')} ${f('cur')}.</li>
+  <li>دفع الطرف الثاني عند توقيع هذا العقد مبلغ ${s('advance')} ${f('cur')} عربوناً، ويُدفع المبلغ المتبقي وقدره ${s('remain')} ${f('cur')} ${f('pay')}.</li>
+  <li>يقرّ الطرف الثاني بأنه عاين العقار معاينة تامة نافية للجهالة وقَبِله بحالته الراهنة.</li>
+  <li>يقرّ الطرف الأول بأن العقار مملوك له وخالٍ من أي رهن أو حجز أو نزاع أو حقوق للغير، ويضمن ذلك للطرف الثاني.</li>
+  <li>يلتزم الطرف الأول بتسليم العقار مع مفاتيحه ووثائقه إلى الطرف الثاني بتاريخ ${f('handover')}.</li>
+  <li>يتحمل الطرف الأول جميع أجور الكهرباء والماء والخدمات والضرائب المستحقة على العقار لغاية تاريخ التسليم، ويتحملها الطرف الثاني بعد ذلك.</li>
+  <li>يلتزم الطرف الأول بإكمال إجراءات نقل الملكية في دائرة التسجيل العقاري المختصة، وتكون رسوم التسجيل على الطرف الثاني ما لم يُتفق على خلاف ذلك.</li>
+  <li>لا يجوز لأي من الطرفين التراجع عن هذا العقد بإرادة منفردة، ومن ينكل عنه يلتزم بدفع شرط جزائي قدره ${s('penalty')} ${f('cur')} إلى الطرف الآخر، فضلاً عن إعادة ما استلمه.</li>
+  <li>عمولة المكتب العقاري ${s('comm')} ${f('cur')} يدفعها ${f('commBy')}، وتُستحق عند توقيع هذا العقد ولا تُرد في حال نكول أي من الطرفين.</li>
+  <li>يُعدّ العنوان المذكور لكل طرف موطناً مختاراً للتبليغ، وتختص محاكم ${f('city')} بالنظر في أي نزاع ينشأ عن هذا العقد.</li>
+  <li>حُرّر هذا العقد من ثلاث نسخ، بيد كل طرف نسخة ونسخة لدى المكتب، للعمل بموجبها.</li></ol>`,
+  sign:[['الطرف الأول (البائع)',f('p1')],['الطرف الثاني (المشتري)',f('p2')],['الشاهد الأول',f('w1')],['الشاهد الثاني',f('w2')]],nm:'الاسم',sg:'التوقيع'}),
+ en:(f,s)=>({dir:'ltr',lang:'en',title:'Real Estate Sale and Purchase Contract',sub:'This contract is made between the parties named below',
+  meta:[['Contract No.',s('no')],['Date',f('date')],['Place',f('city')]],
+  body:`<p class="intro">On ${f('date')}, this agreement was made between:</p>
+  ${parties('en',f,s,'First Party (Seller)','Second Party (Buyer)')}
+  <h4>Property description</h4>
+  <p>The First Party owns ${f('ptype')} No. ${s('unit')} on floor ${s('floor')} of building / block ${s('building')} within the ${f('project')} project located in ${f('city')}, registered under plot / deed No. ${s('plot')}, with an area of ${s('area')} m² and ${s('rooms')} rooms, ${f('furn')}. The Second Party wishes to purchase it, and both parties, having full legal capacity, have agreed as follows:</p>
+  <h4>Terms</h4><ol>
+  <li>The First Party has sold the above property to the Second Party for a total amount of ${f('price')} ${f('cur')}.</li>
+  <li>Upon signing this contract, the Second Party paid ${s('advance')} ${f('cur')} as a down payment; the remaining amount of ${s('remain')} ${f('cur')} shall be paid ${f('pay')}.</li>
+  <li>The Second Party acknowledges having fully inspected the property and accepts it in its current condition.</li>
+  <li>The First Party declares that the property is owned by them and free of any mortgage, seizure, dispute or third-party rights, and guarantees this to the Second Party.</li>
+  <li>The First Party shall hand over the property, with its keys and documents, to the Second Party on ${f('handover')}.</li>
+  <li>The First Party shall pay all electricity, water, service charges and taxes due on the property up to the handover date; the Second Party shall pay them thereafter.</li>
+  <li>The First Party shall complete the transfer of ownership at the competent Real Estate Registration Office; registration fees shall be paid by the Second Party unless otherwise agreed.</li>
+  <li>Neither party may withdraw from this contract unilaterally. A party who fails to perform it shall pay a penalty of ${s('penalty')} ${f('cur')} to the other party, in addition to returning whatever it has received.</li>
+  <li>The real estate office commission of ${s('comm')} ${f('cur')} shall be paid by ${f('commBy')}; it is due upon signing this contract and is non-refundable if either party withdraws.</li>
+  <li>Each party's stated address is its chosen address for notices, and the courts of ${f('city')} shall have jurisdiction over any dispute arising from this contract.</li>
+  <li>This contract is made in three copies: one for each party and one kept by the office.</li></ol>`,
+  sign:[['First Party (Seller)',f('p1')],['Second Party (Buyer)',f('p2')],['First Witness',f('w1')],['Second Witness',f('w2')]],nm:'Name',sg:'Signature'}),
+ ku:(f,s)=>({dir:'rtl',lang:'ckb',title:'گرێبەستی کڕین و فرۆشتنی خانووبەرە',sub:'ئەم گرێبەستە لە نێوان ئەو دوو لایەنەی خوارەوە نووسرا',
+  meta:[['ژمارەی گرێبەست',s('no')],['بەروار',f('date')],['شوێن',f('city')]],
+  body:`<p class="intro">لە ڕۆژی ${f('date')} ئەم ڕێککەوتنە لە نێوان ئەم لایەنانەدا کرا:</p>
+  ${parties('ku',f,s,'لایەنی یەکەم (فرۆشیار)','لایەنی دووەم (کڕیار)')}
+  <h4>وەسفی موڵک</h4>
+  <p>لایەنی یەکەم خاوەنی ${f('ptype')} ژمارە ${s('unit')}ـە لە نهۆمی ${s('floor')}ی بینا / بلۆکی ${s('building')}، لە پڕۆژەی ${f('project')} لە ${f('city')}، کە بە پارچە / تاپۆی ژمارە ${s('plot')} تۆمار کراوە، بە ڕووبەری ${s('area')} م² و ${s('rooms')} ژووری هەیە، و ${f('furn')}. لایەنی دووەم دەیەوێت بیکڕێت، و هەردوو لایەن بە تەواوی ئەهلیەتی یاسایی خۆیانەوە لەسەر ئەم خاڵانە ڕێککەوتن:</p>
+  <h4>بەندەکانی گرێبەست</h4><ol>
+  <li>لایەنی یەکەم موڵکی ناوبراوی بە لایەنی دووەم فرۆشت بە بڕی گشتی ${f('price')} ${f('cur')}.</li>
+  <li>لایەنی دووەم لە کاتی واژۆکردنی ئەم گرێبەستەدا بڕی ${s('advance')} ${f('cur')} وەک پێشەکی (عەربوون) دا، و بڕی ماوە کە ${s('remain')} ${f('cur')}ـە ${f('pay')} دەدرێت.</li>
+  <li>لایەنی دووەم دان بەوەدا دەنێت کە موڵکەکەی بە تەواوی بینیوە و بە دۆخی ئێستای قبووڵی کردووە.</li>
+  <li>لایەنی یەکەم دان بەوەدا دەنێت کە موڵکەکە هی خۆیەتی و بێبەرییە لە هەر ڕەهن، دەستبەسەرداگرتن، کێشە یان مافی کەسانی تر، و ئەمە بۆ لایەنی دووەم دەستەبەر دەکات.</li>
+  <li>لایەنی یەکەم پابەند دەبێت بە ڕادەستکردنی موڵکەکە لەگەڵ کلیل و بەڵگەنامەکانی بە لایەنی دووەم لە بەرواری ${f('handover')}.</li>
+  <li>لایەنی یەکەم ئەستۆی هەموو پارەی کارەبا، ئاو، خزمەتگوزاری و باجەکانی سەر موڵکەکە دەگرێت تا بەرواری ڕادەستکردن، و دوای ئەوە دەکەوێتە ئەستۆی لایەنی دووەم.</li>
+  <li>لایەنی یەکەم پابەند دەبێت بە تەواوکردنی ڕێکارەکانی گواستنەوەی خاوەندارێتی لە فەرمانگەی تۆماری خانووبەرە، و ڕسوماتی تۆمارکردن دەکەوێتە ئەستۆی لایەنی دووەم، مەگەر بە پێچەوانەوە ڕێککەوتبن.</li>
+  <li>هیچ لایەنێک بۆی نییە بە تاکلایەنە لەم گرێبەستە پاشگەز بێتەوە، و ئەوەی پابەند نەبێت دەبێت بڕی ${s('penalty')} ${f('cur')} وەک سزای مەرجدار بداتە لایەنەکەی تر، جگە لە گەڕاندنەوەی ئەوەی وەریگرتووە.</li>
+  <li>کرێی نووسینگەی خانووبەرە ${s('comm')} ${f('cur')}ـە و ${f('commBy')} دەیدات، لە کاتی واژۆکردنی ئەم گرێبەستەدا شایستە دەبێت و ئەگەر هەر لایەنێک پاشگەز بێتەوە ناگەڕێنرێتەوە.</li>
+  <li>ناونیشانی هەر لایەنێک بە شوێنی هەڵبژێردراو بۆ ئاگادارکردنەوە دادەنرێت، و دادگاکانی ${f('city')} دەسەڵاتی سەیرکردنی هەر ناکۆکییەکیان هەیە کە لەم گرێبەستەوە دروست بێت.</li>
+  <li>ئەم گرێبەستە لە سێ دانە نووسرا: هەر لایەنێک دانەیەک و دانەیەکیش لای نووسینگە.</li></ol>`,
+  sign:[['لایەنی یەکەم (فرۆشیار)',f('p1')],['لایەنی دووەم (کڕیار)',f('p2')],['شایەتی یەکەم',f('w1')],['شایەتی دووەم',f('w2')]],nm:'ناو',sg:'واژۆ'})
+},
+rent:{
+ ar:(f,s)=>({dir:'rtl',lang:'ar',title:'عقد إيجار عقار',sub:'حُرّر هذا العقد بين المؤجر والمستأجر المذكورين أدناه',
+  meta:[['رقم العقد',s('no')],['التاريخ',f('date')],['المكان',f('city')]],
+  body:`<p class="intro">إنه في يوم ${f('date')} تم الاتفاق بين كل من:</p>
+  ${parties('ar',f,s,'الطرف الأول (المؤجر)','الطرف الثاني (المستأجر)')}
+  <h4>بنود العقد</h4><ol>
+  <li>أجّر الطرف الأول إلى الطرف الثاني ${f('ptype')} رقم ${s('unit')} في الطابق ${s('floor')} من البناية / البلوك ${s('building')} ضمن مشروع ${f('project')} الكائن في ${f('city')}، بمساحة ${s('area')} م² ويتكون من ${s('rooms')} غرف، وهو ${f('furn')}، لغرض ${f('purpose')}.</li>
+  <li>مدة الإيجار ${s('months')} شهراً، تبدأ من ${f('start')} وتنتهي في ${f('end')}.</li>
+  <li>بدل الإيجار ${f('rent')} ${f('cur2')} شهرياً، يُدفع ${f('every')}.</li>
+  <li>دفع الطرف الثاني مبلغ تأمين قدره ${s('deposit')} ${f('cur2')}، يُعاد إليه عند انتهاء العقد وتسليم العقار، بعد خصم قيمة الأضرار والمبالغ المستحقة إن وجدت.</li>
+  <li>يستلم الطرف الثاني العقار ومفاتيحه عند بدء الإيجار، وتُسجَّل قراءات عدادات الكهرباء والماء عند الاستلام، وتُرفق قائمة بالأثاث والأجهزة إن وجدت.</li>
+  <li>يلتزم الطرف الثاني بدفع أجور الكهرباء والماء والخدمات والإنترنت ورسوم إدارة المشروع طوال مدة الإيجار ما لم يُتفق على خلاف ذلك.</li>
+  <li>لا يجوز للطرف الثاني تأجير العقار من الباطن أو التنازل عنه أو تغيير الغرض من استعماله إلا بموافقة خطية من الطرف الأول.</li>
+  <li>يلتزم الطرف الثاني بالمحافظة على العقار ومحتوياته وعدم إجراء أي تغييرات إنشائية فيه، وبتسليمه عند انتهاء المدة بالحالة التي استلمه بها عدا الاستهلاك الطبيعي.</li>
+  <li>يتحمل الطرف الأول الإصلاحات الأساسية الناتجة عن عيوب البناء، ويتحمل الطرف الثاني الإصلاحات الناتجة عن سوء الاستعمال.</li>
+  <li>إذا تأخر الطرف الثاني عن دفع الإيجار أكثر من ${s('late')} يوماً من تاريخ استحقاقه، يحق للطرف الأول فسخ العقد واسترداد العقار مع المطالبة بالمبالغ المستحقة.</li>
+  <li>يحق للطرف الأول معاينة العقار بعد إشعار الطرف الثاني مسبقاً وفي وقت مناسب.</li>
+  <li>إذا رغب أحد الطرفين بإنهاء العقد قبل انتهاء مدته فعليه إشعار الطرف الآخر قبل ${s('notice')} يوماً على الأقل، ويُجدَّد العقد باتفاق مكتوب جديد بين الطرفين.</li>
+  <li>عمولة المكتب العقاري ${s('comm')} ${f('cur2')} يدفعها ${f('commBy')}، وتُستحق عند توقيع هذا العقد ولا تُرد.</li>
+  <li>يُعدّ العنوان المذكور لكل طرف موطناً مختاراً للتبليغ، وتختص محاكم ${f('city')} بالنظر في أي نزاع ينشأ عن هذا العقد.</li>
+  <li>حُرّر هذا العقد من ثلاث نسخ، بيد كل طرف نسخة ونسخة لدى المكتب، للعمل بموجبها.</li></ol>`,
+  sign:[['الطرف الأول (المؤجر)',f('p1')],['الطرف الثاني (المستأجر)',f('p2')],['الشاهد الأول',f('w1')],['الشاهد الثاني',f('w2')]],nm:'الاسم',sg:'التوقيع'}),
+ en:(f,s)=>({dir:'ltr',lang:'en',title:'Property Lease Contract',sub:'This contract is made between the landlord and the tenant named below',
+  meta:[['Contract No.',s('no')],['Date',f('date')],['Place',f('city')]],
+  body:`<p class="intro">On ${f('date')}, this agreement was made between:</p>
+  ${parties('en',f,s,'First Party (Landlord)','Second Party (Tenant)')}
+  <h4>Terms</h4><ol>
+  <li>The First Party leases to the Second Party ${f('ptype')} No. ${s('unit')} on floor ${s('floor')} of building / block ${s('building')} within the ${f('project')} project located in ${f('city')}, with an area of ${s('area')} m² and ${s('rooms')} rooms, ${f('furn')}, for ${f('purpose')}.</li>
+  <li>The lease term is ${s('months')} months, starting on ${f('start')} and ending on ${f('end')}.</li>
+  <li>The rent is ${f('rent')} ${f('cur2')} per month, payable ${f('every')}.</li>
+  <li>The Second Party has paid a security deposit of ${s('deposit')} ${f('cur2')}, to be returned at the end of the contract upon handover of the property, after deducting the cost of any damage and any amounts due.</li>
+  <li>The Second Party receives the property and its keys at the start of the lease; electricity and water meter readings are recorded at handover, and a list of furniture and appliances is attached, if any.</li>
+  <li>The Second Party shall pay electricity, water, services, internet and project management fees during the lease term unless otherwise agreed.</li>
+  <li>The Second Party may not sublet, assign or change the use of the property without the written consent of the First Party.</li>
+  <li>The Second Party shall take care of the property and its contents, make no structural changes, and return it at the end of the term in the condition received, except for normal wear and tear.</li>
+  <li>The First Party shall bear basic repairs resulting from construction defects; the Second Party shall bear repairs resulting from misuse.</li>
+  <li>If the Second Party is more than ${s('late')} days late in paying the rent, the First Party may terminate this contract, recover the property and claim all amounts due.</li>
+  <li>The First Party may inspect the property after giving the Second Party prior notice, at a reasonable time.</li>
+  <li>Either party wishing to end this contract before its term shall notify the other party at least ${s('notice')} days in advance. The contract is renewed only by a new written agreement.</li>
+  <li>The real estate office commission of ${s('comm')} ${f('cur2')} shall be paid by ${f('commBy')}; it is due upon signing this contract and is non-refundable.</li>
+  <li>Each party's stated address is its chosen address for notices, and the courts of ${f('city')} shall have jurisdiction over any dispute arising from this contract.</li>
+  <li>This contract is made in three copies: one for each party and one kept by the office.</li></ol>`,
+  sign:[['First Party (Landlord)',f('p1')],['Second Party (Tenant)',f('p2')],['First Witness',f('w1')],['Second Witness',f('w2')]],nm:'Name',sg:'Signature'}),
+ ku:(f,s)=>({dir:'rtl',lang:'ckb',title:'گرێبەستی بەکرێدانی خانووبەرە',sub:'ئەم گرێبەستە لە نێوان خاوەن موڵک و کرێچی ناوبراوی خوارەوە نووسرا',
+  meta:[['ژمارەی گرێبەست',s('no')],['بەروار',f('date')],['شوێن',f('city')]],
+  body:`<p class="intro">لە ڕۆژی ${f('date')} ئەم ڕێککەوتنە لە نێوان ئەم لایەنانەدا کرا:</p>
+  ${parties('ku',f,s,'لایەنی یەکەم (خاوەن موڵک)','لایەنی دووەم (کرێچی)')}
+  <h4>بەندەکانی گرێبەست</h4><ol>
+  <li>لایەنی یەکەم ${f('ptype')} ژمارە ${s('unit')}ی لە نهۆمی ${s('floor')}ی بینا / بلۆکی ${s('building')}، لە پڕۆژەی ${f('project')} لە ${f('city')}، بە ڕووبەری ${s('area')} م² و ${s('rooms')} ژوور، کە ${f('furn')}، بۆ مەبەستی ${f('purpose')} بە لایەنی دووەم بەکرێدا.</li>
+  <li>ماوەی کرێ ${s('months')} مانگە، لە ${f('start')} دەست پێدەکات و لە ${f('end')} کۆتایی دێت.</li>
+  <li>بڕی کرێی مانگانە ${f('rent')} ${f('cur2')}یە و ${f('every')} دەدرێت.</li>
+  <li>لایەنی دووەم بڕی ${s('deposit')} ${f('cur2')} وەک بارمتە (تەئمینات) داوە، کە لە کۆتایی گرێبەست و ڕادەستکردنەوەی موڵکەکەدا، دوای دەرکردنی نرخی زیان و قەرزەکان ئەگەر هەبن، بۆی دەگەڕێنرێتەوە.</li>
+  <li>لایەنی دووەم لە سەرەتای کرێدا موڵکەکە و کلیلەکانی وەردەگرێت، خوێندنەوەی ژمێرەری کارەبا و ئاو لە کاتی وەرگرتندا تۆمار دەکرێت، و لیستی کەلوپەل و ئامێرەکان هاوپێچ دەکرێت ئەگەر هەبن.</li>
+  <li>لایەنی دووەم پابەند دەبێت بە دانی پارەی کارەبا، ئاو، خزمەتگوزارییەکان، ئینتەرنێت و ڕسوماتی بەڕێوەبردنی پڕۆژە لە ماوەی کرێدا، مەگەر بە پێچەوانەوە ڕێککەوتبن.</li>
+  <li>لایەنی دووەم بۆی نییە بەبێ ڕەزامەندی نووسراوی لایەنی یەکەم موڵکەکە بە کەسێکی تر بەکرێ بداتەوە، یان دەستبەرداری ببێت، یان مەبەستی بەکارهێنانی بگۆڕێت.</li>
+  <li>لایەنی دووەم پابەند دەبێت بە پاراستنی موڵکەکە و ناوەڕۆکەکەی و هیچ گۆڕانکارییەکی بیناسازی تێدا ناکات، و لە کۆتایی ماوەکەدا بە هەمان ئەو دۆخەی وەریگرتووە ڕادەستی دەکاتەوە، جگە لە سووانی ئاسایی.</li>
+  <li>لایەنی یەکەم ئەستۆی چاککردنەوە بنەڕەتییەکان دەگرێت کە لە کەموکوڕی بیناکەوە سەرچاوە دەگرن، و لایەنی دووەم ئەستۆی ئەو چاککردنەوانە دەگرێت کە لە خراپ بەکارهێنانەوە دروست دەبن.</li>
+  <li>ئەگەر لایەنی دووەم زیاتر لە ${s('late')} ڕۆژ لە دانی کرێ دوابکەوێت، لایەنی یەکەم مافی هەیە گرێبەستەکە هەڵبوەشێنێتەوە و موڵکەکە وەربگرێتەوە و داوای پارە شایستەکان بکات.</li>
+  <li>لایەنی یەکەم مافی هەیە دوای ئاگادارکردنەوەی پێشوەختەی لایەنی دووەم و لە کاتێکی گونجاودا سەیری موڵکەکە بکات.</li>
+  <li>ئەگەر هەر لایەنێک بیەوێت پێش کۆتایی ماوەکە گرێبەستەکە هەڵبوەشێنێتەوە، دەبێت لانیکەم ${s('notice')} ڕۆژ پێشتر ئاگاداری لایەنەکەی تر بکاتەوە. نوێکردنەوەی گرێبەست تەنها بە ڕێککەوتنێکی نووسراوی نوێ دەبێت.</li>
+  <li>کرێی نووسینگەی خانووبەرە ${s('comm')} ${f('cur2')}ـە و ${f('commBy')} دەیدات، لە کاتی واژۆکردنی ئەم گرێبەستەدا شایستە دەبێت و ناگەڕێنرێتەوە.</li>
+  <li>ناونیشانی هەر لایەنێک بە شوێنی هەڵبژێردراو بۆ ئاگادارکردنەوە دادەنرێت، و دادگاکانی ${f('city')} دەسەڵاتی سەیرکردنی هەر ناکۆکییەکیان هەیە کە لەم گرێبەستەوە دروست بێت.</li>
+  <li>ئەم گرێبەستە لە سێ دانە نووسرا: هەر لایەنێک دانەیەک و دانەیەکیش لای نووسینگە.</li></ol>`,
+  sign:[['لایەنی یەکەم (خاوەن موڵک)',f('p1')],['لایەنی دووەم (کرێچی)',f('p2')],['شایەتی یەکەم',f('w1')],['شایەتی دووەم',f('w2')]],nm:'ناو',sg:'واژۆ'})
+}};
+
+const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+function build(){
+  const f=F(S.lang),s=F(S.lang,true);
+  const d=T[S.type][S.lang](f,s);
+  const ct={ar:'للتواصل:',en:'Contact:',ku:'پەیوەندی:'}[S.lang];
+  const html=`<div class="frame"><i></i><i></i><i></i><i></i><b></b><b></b></div><img class="wm" src="${LOGO}" alt="">
+  <div class="inner">
+   <div class="lh"><img src="${LOGO}" alt="Rovira Real Estate"><div class="ttl"><h2>${d.title}</h2><p class="sub">${d.sub}</p></div><div class="no">${d.meta[0][0]}<br>${d.meta[0][1]}</div></div>
+   <div class="orn"><span></span></div>
+   <div class="meta">${d.meta.slice(1).map(([a,b])=>`<span>${a}: ${b}</span>`).join('')}</div>
+   ${d.body}
+   <div class="notes"><h4>${{ar:'ملاحظات',en:'Notes',ku:'تێبینییەکان'}[S.lang]}</h4><div class="nl">${esc(raw('notes',S.lang))}</div></div>
+   <div class="sign">${d.sign.map(([r,n])=>`<div><b>${r}</b>${d.nm}: ${n}<br>${d.sg}:<span class="blank sg"></span></div>`).join('')}</div>
+   <footer class="ft">${ct} <span>${PH}0777 011 1087</span><span>${PH}0787 880 0070</span></footer>
+  </div>`;
+  return {d,html};
+}
+
+/* ---------- A4 fit + screen scaling ---------- */
+const MM=96/25.4,W=210*MM,H=297*MM;
+function fit(sh){
+  const inner=sh.querySelector('.inner');sh.classList.remove('long');
+  let fs=14.5;sh.style.setProperty('--fs',fs+'px');
+  while(inner.scrollHeight>inner.clientHeight+6&&fs>9.5){fs-=.25;sh.style.setProperty('--fs',fs+'px')}
+  if(inner.scrollHeight>inner.clientHeight+6)sh.classList.add('long');
+  return fs;
+}
+function scale(){
+  const box=$('box'),sh=$('sheet');
+  const avail=box.parentElement.clientWidth;const k=Math.min(1,avail/W);
+  const h=sh.classList.contains('long')?sh.offsetHeight:H;
+  sh.style.transform=`scale(${k})`;box.style.width=W*k+'px';box.style.height=h*k+'px';
+}
+const ro=new ResizeObserver(scale);ro.observe(document.querySelector('main section'));
+
+/* ---------- name overrides panel (for EN / KU) ---------- */
+function renderOv(){
+  const box=$('ovBox');
+  const keys=TEXT.filter(k=>(S.v[k]||'').trim()&&(k!=='cityOther'||S.v.city==='other'));
+  if(S.lang==='ar'||!keys.length){box.hidden=true;return}
+  box.hidden=false;
+  $('ovT').textContent=S.lang==='en'?'الأسماء والعناوين بالإنكليزي':'الأسماء والعناوين بالكردي';
+  $('ovP').textContent=S.lang==='en'?'كتبناها بالحروف الإنكليزية تلقائياً. صحّح أي اسم إذا تحب، واكتب الملاحظات بالإنكليزي هنا.':'تبقى مثل ما كتبتها. إذا تحب تكتبها بالإملاء الكردي، صحّحها هنا.';
+  $('ovF').innerHTML=keys.map(k=>`<label${k==='notes'?' class="full"':''}>${TLBL[k]}<input id="ov_${k}" data-k="${k}" dir="${S.lang==='en'?'ltr':'rtl'}"></label>`).join('');
+  keys.forEach(k=>{const i=$('ov_'+k);i.value=raw(k,S.lang)});
+}
+
+/* ---------- render ---------- */
+function persist(){try{localStorage.setItem('contracts-v1',JSON.stringify(S))}catch(e){}}
+let fs=13.5;
+function render(){
+  const {d,html}=build();
+  const sh=$('sheet');sh.innerHTML=html;sh.dir=d.dir;sh.lang=d.lang;
+  fs=fit(sh);scale();
+  $('fitNote').textContent=sh.classList.contains('long')?'العقد طويل، راح يطلع على أكثر من ورقة A4':'الورقة بحجم A4 بالضبط (21 × 29.7 سم)';
+  $('remainShow').value=remaining();
+  persist();
+}
+function syncUI(){
+  const sale=S.type==='sale';
+  $('tSale').setAttribute('aria-pressed',sale);$('tRent').setAttribute('aria-pressed',!sale);
+  $('fsSale').hidden=!sale;$('fsRent').hidden=sale;
+  $('lg1').textContent=sale?'الطرف الأول (البائع)':'الطرف الأول (المؤجر)';
+  $('lg2').textContent=sale?'الطرف الثاني (المشتري)':'الطرف الثاني (المستأجر)';
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+  $('cityOtherL').hidden=S.v.city!=='other';
+  renderOv();render();
+}
+function loadFields(){FIELDS.forEach(k=>{if($(k))$(k).value=S.v[k]||''})}
+function addMonths(s,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)return '';const dt=new Date(+m[1],+m[2]-1+n,+m[3]);dt.setDate(dt.getDate()-1);return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`}
+
+$('f').addEventListener('input',e=>{
+  const k=e.target.id;if(!FIELDS.includes(k))return;
+  S.v[k]=e.target.value;
+  if((k==='start'||k==='months')&&S.v.start&&/^\d+$/.test(S.v.months||'')){S.v.end=addMonths(S.v.start,+S.v.months);$('end').value=S.v.end}
+  if(TEXT.includes(k)){delete S.ov.en[k];delete S.ov.ku[k]}
+  if(k==='city'||TEXT.includes(k)){$('cityOtherL').hidden=S.v.city!=='other';renderOv()}
+  render();
+});
+$('f').addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+$('ovF').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.ov[S.lang][k]=e.target.value;render()});
+$('tSale').onclick=()=>{S.type='sale';syncUI()};
+$('tRent').onclick=()=>{S.type='rent';syncUI()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;syncUI()});
+
+/* ---------- dialogs / toast ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function dialog(title,text,buttons){$('dT').textContent=title;$('dP').textContent=text;const r=$('dRow');r.innerHTML='';buttons.forEach(b=>r.appendChild(b));$('dlg').showModal()}
+$('dClose').onclick=()=>$('dlg').close();
+const mkBtn=(label,fn,pri)=>{const b=document.createElement('button');b.className='act'+(pri?' pri':'');b.textContent=label;b.onclick=fn;return b};
+
+/* ---------- file / text export ---------- */
+const NAMES_T={sale:{ar:'عقد-بيع',en:'sale-contract',ku:'گرێبەستی-فرۆشتن'},rent:{ar:'عقد-إيجار',en:'lease-contract',ku:'گرێبەستی-کرێ'}};
+function fileName(){const base=NAMES_T[S.type][S.lang];const u=(S.v.unit||'').replace(/[^\w\u0600-\u06FF-]+/g,'');return `${base}${u?'-'+u:''}${S.v.date?'-'+S.v.date:''}.html`}
+function fileHTML(){
+  const {d,html}=build();const sh=$('sheet');
+  const pl=d.lang==='en'?'Print / Save as PDF':d.lang==='ckb'?'چاپکردن / پاشەکەوت وەک PDF':'طباعة / حفظ PDF';
+  return `<!DOCTYPE html><html lang="${d.lang}" dir="${d.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@600;700&family=Literata:wght@400;600;700&display=swap" rel="stylesheet">
+<style>${$('sheetCss').textContent}
+body{margin:0;background:#e9e4dc;padding:16px 0}
+#pb{display:block;margin:0 auto 14px;font:600 16px sans-serif;padding:12px 22px;border:0;border-radius:10px;background:#7a4a0a;color:#fff;cursor:pointer}
+#box{margin:0 auto;position:relative}#box .sheet{position:absolute;top:0;left:0;transform-origin:0 0;box-shadow:0 4px 30px rgba(0,0,0,.16)}
+@media print{body{background:#fff;padding:0}#pb{display:none}#box{width:auto!important;height:auto!important}#box .sheet{position:static;transform:none!important;box-shadow:none}}</style></head>
+<body><button id="pb" onclick="window.print()">${pl}</button><div id="box"><article class="sheet${sh.classList.contains('long')?' long':''}" dir="${d.dir}" lang="${d.lang}" style="--fs:${fs}px">${html}</article></div>
+<script>function sc(){var W=210*96/25.4,H=sc.h||document.querySelector('.sheet').offsetHeight;sc.h=H;var k=Math.min(1,(document.documentElement.clientWidth-16)/W),b=document.getElementById('box');b.firstElementChild.style.transform='scale('+k+')';b.style.width=W*k+'px';b.style.height=H*k+'px'}addEventListener('resize',sc);sc();<\/script></body></html>`;
+}
+function plainText(){const {html}=build();const div=document.createElement('div');div.innerHTML=html.replace(/<img[^>]*>/g,'').replace(/<span class="blank[^"]*"><\/span>/g,'..........').replace(/<\/(p|h2|h4|h5|li|div|footer)>/g,'\n').replace(/<li>/g,'• ').replace(/<br>/g,'\n');return div.textContent.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim()}
+
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+let dl=null;window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{});
+
+async function saveFile(){
+  const name=fileName(),data=fileHTML();
+  if(dl){
+    try{await dl.save({filename:name,data});toast('انحفظ الملف: '+name);return true}
+    catch(e){if(e&&e.code==='declined'){toast('تم إلغاء الحفظ');return false}}
+  }
+  if(!framed){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('انحفظ الملف: '+name);return true}
+  copyText();return false;
+}
+async function copyText(){try{await navigator.clipboard.writeText(plainText());toast('انسخ نص العقد، الصقه وين ما تريد')}catch(e){toast('ما گدرت أنسخ، جرّب مرة ثانية')}}
+
+$('bSave').onclick=saveFile;
+$('bPrint').onclick=()=>{
+  if(!framed){window.print();return}
+  dialog('طباعة العقد','هنا داخل Claude الطباعة المباشرة ممنوعة. احفظ الملف وافتحه، بيه زر طباعة. بالطباعة اختار حجم الورق A4 والهوامش «بلا» حتى يطلع بنفس الأبعاد.',[mkBtn('احفظ ملف جاهز للطباعة',()=>{$('dlg').close();saveFile()},true)]);
+};
+$('bShare').onclick=async()=>{
+  const txt=plainText();
+  if(!framed&&navigator.share){try{await navigator.share({title:build().d.title,text:txt});return}catch(e){if(e.name==='AbortError')return}}
+  const wa=document.createElement('a');wa.className='act pri';wa.href='https://wa.me/?text='+encodeURIComponent(txt);wa.target='_blank';wa.rel='noopener';wa.textContent='مشاركة بالواتساب';
+  const tg=document.createElement('a');tg.className='act';tg.href='https://t.me/share/url?url=%20&text='+encodeURIComponent(txt);tg.target='_blank';tg.rel='noopener';tg.textContent='مشاركة بالتليگرام';
+  dialog('مشاركة العقد','شارك نص العقد، أو احفظ الملف وأرسله كملف.',[wa,tg,mkBtn('نسخ النص',()=>{copyText();$('dlg').close()}),mkBtn('حفظ الملف وإرساله',()=>{$('dlg').close();saveFile()})]);
+};
+$('clear').onclick=()=>dialog('مسح الحقول؟','راح تنمسح كل المعلومات اللي كتبتها.',[mkBtn('نعم، امسح',()=>{S.v={};S.ov={en:{},ku:{}};loadFields();syncUI();$('dlg').close();toast('انمسحت الحقول')},true)]);
+
+/* ---------- restore across reloads ---------- */
+const start=d=>{if(d&&d.v)S=Object.assign(S,d);loadFields();syncUI();document.fonts?.ready.then(render)};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
