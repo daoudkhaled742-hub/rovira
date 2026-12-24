@@ -6,7 +6,7 @@ takeaways:
   - Compare with completed sales, not with listed prices.
   - What you spent on decoration does not all come back in the price.
   - Set your advertised price, happy price and minimum before the first call.
-draft: true
+draft: false
 ---
 
 The price is the first thing a buyer reads, and it often decides whether they call or move on. A realistic price is not a concession. It is how serious negotiation starts.

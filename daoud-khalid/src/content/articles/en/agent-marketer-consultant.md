@@ -6,7 +6,7 @@ takeaways:
   - An agent brings a buyer and a seller together and helps them agree.
   - A marketer puts the property in front of the right audience.
   - A consultant helps with the decision itself, even when the decision is not to buy.
-draft: true
+draft: false
 ---
 
 These titles are sometimes used as if they meant the same thing, and one person may play more than one role. Knowing the difference helps you ask for the service you need.

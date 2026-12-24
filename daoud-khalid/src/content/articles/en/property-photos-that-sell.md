@@ -6,7 +6,7 @@ takeaways:
   - Shoot in daylight with the phone straight at chest height.
   - Order the photos like a visit that starts at the front.
   - Do not hide obvious defects, because buyers will see them when they visit.
-draft: true
+draft: false
 ---
 
 The first viewing now happens on a phone screen. You do not need expensive equipment. You need preparation, light and a logical order.

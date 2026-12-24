@@ -1,4 +1,4 @@
-import { NAME, companyUrl, expertise, languagesOf, officialProfiles, pick, profile, settings, siteUrl, whatsappNumber, type Lang } from './site';
+import { NAME, companyUrl, expertise, homeUrl, languagesOf, officialProfiles, pick, profile, settings, siteUrl, whatsappNumber, type Lang } from './site';
 
 type Row = { label: string; value: string; href?: string };
 
@@ -36,7 +36,7 @@ export function whoIs(lang: Lang) {
     { label: ar ? 'جهة العمل' : 'Works with', value: company, href: companyUrl },
     { label: ar ? 'المدينة' : 'Based in', value: city },
     { label: ar ? 'اللغات' : 'Languages', value: languages },
-    { label: ar ? 'الموقع الرسمي' : 'Official website', value: siteUrl.replace('https://', ''), href: siteUrl },
+    { label: ar ? 'الموقع الرسمي' : 'Official website', value: siteUrl && homeUrl().replace(/^https:\/\/|\/$/g, ''), href: homeUrl() },
   ].filter((r) => r.value);
 
   const contacts = [whatsappNumber && (ar ? 'واتساب' : 'WhatsApp'), settings.phone && (ar ? 'الهاتف' : 'phone'), settings.email && (ar ? 'البريد الإلكتروني' : 'email')].filter((c) => !!c) as string[];

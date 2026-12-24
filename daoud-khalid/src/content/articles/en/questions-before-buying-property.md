@@ -6,7 +6,7 @@ takeaways:
   - Verify ownership, mortgages and boundaries on paper before you pay anything.
   - Visit the property at least twice, at different times of day.
   - Compare properties by full cost, not by advertised price.
-draft: true
+draft: false
 ---
 
 It is natural to like a property on the first visit, but a good decision starts with questions. Take this list with you to every viewing.

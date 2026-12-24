@@ -6,7 +6,7 @@ takeaways:
   - A title deed proves ownership, while a sale contract proves the agreement between two parties.
   - Gross yield is annual rent divided by the price, and net yield subtracts the expenses first.
   - Always ask whether an advertised area is net or gross.
-draft: true
+draft: false
 ---
 
 Knowing the words is half the agreement. These are the terms you will hear in almost any property deal, with their Arabic equivalents.
