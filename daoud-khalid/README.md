@@ -39,7 +39,18 @@ npm run check    # فحص الأنواع
 npm run status   # ما الذي بقي ناقصاً
 ```
 
-## النشر على Cloudflare
+## النشر المجاني على GitHub Pages
+
+`npm run publish:github` يبني الموقع في المجلد `daoud/` بجذر المستودع. بعد رفعه إلى `main` يظهر على:
+
+`https://daoudkhaled742-hub.github.io/rovira/daoud/`
+
+- للإطلاق الرسمي من هذا العنوان ضع `https://daoudkhaled742-hub.github.io` في `siteUrl` ثم أعد الأمر.
+- الموقع المنشور هنا لا يتحدث وحده: أعد الأمر بعد كل تعديل في المحتوى.
+- في Search Console استخدم نوع URL prefix بالعنوان الكامل، وضع رمز التحقق في `googleVerification`.
+- لا يوجد `robots.txt` خاص بهذا العنوان لأنه مجلد فرعي، ولذلك كل الزواحف مسموحة.
+
+## النشر على Cloudflare (اختياري، مع دومين خاص)
 
 1. ادمج هذا الفرع في `main`.
 2. من Cloudflare: Workers & Pages ← Create ← استيراد مستودع GitHub.

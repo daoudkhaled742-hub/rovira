@@ -1,11 +1,11 @@
-import { NAME, absolute, companyUrl, languagesOf, localPath, officialProfiles, pick, profile, type Lang } from './site';
+import { NAME, absolute, companyUrl, homeUrl, languagesOf, localPath, officialProfiles, pick, profile, type Lang } from './site';
 import { whoIs } from './facts';
 
 type Node = Record<string, unknown>;
 export type Crumb = { name: string; path: string };
 
-const personId = () => absolute('/#person');
-const siteId = () => absolute('/#website');
+const personId = () => `${homeUrl()}#person`;
+const siteId = () => `${homeUrl()}#website`;
 export const personRef = () => ({ '@id': personId() });
 
 /** The Person entity. Only facts that have been filled in are included. */
@@ -21,7 +21,7 @@ function person(lang: Lang, image?: string): Node {
     '@id': personId(),
     name: NAME[lang],
     alternateName: [NAME[lang === 'ar' ? 'en' : 'ar'], ...profile.nameVariants],
-    url: absolute('/'),
+    url: homeUrl(),
     mainEntityOfPage: absolute(localPath(lang, '/who-is-daoud-khalid/')),
     description: whoIs(lang).summary,
     knowsAbout: lang === 'ar' ? ['التسويق العقاري', 'الاستشارات العقارية', 'العقارات'] : ['Real estate marketing', 'Property consulting', 'Real estate'],
@@ -45,7 +45,7 @@ export function pageGraph(o: {
     '@context': 'https://schema.org',
     '@graph': [
       person(o.lang, o.personImage),
-      { '@type': 'WebSite', '@id': siteId(), url: absolute('/'), name: NAME[o.lang], alternateName: NAME[o.lang === 'ar' ? 'en' : 'ar'], inLanguage: ['ar', 'en'], publisher: personRef() },
+      { '@type': 'WebSite', '@id': siteId(), url: homeUrl(), name: NAME[o.lang], alternateName: NAME[o.lang === 'ar' ? 'en' : 'ar'], inLanguage: ['ar', 'en'], publisher: personRef() },
       {
         '@type': o.type, '@id': `${url}#webpage`, url, name: o.title, description: o.description, inLanguage: o.lang, isPartOf: { '@id': siteId() },
         ...(o.dateModified && { dateModified: o.dateModified }),

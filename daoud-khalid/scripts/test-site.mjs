@@ -3,7 +3,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 
-const DIST = 'dist';
+const DIST = process.env.OUT_DIR ?? 'dist';
+const BASE = process.env.BASE_PATH ?? '';
 const errors = [];
 const fail = (page, message) => errors.push(`${page}: ${message}`);
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
@@ -11,7 +12,7 @@ const pages = new Map(
   walk(DIST).filter((f) => f.endsWith('.html') && !f.startsWith(join(DIST, 'admin')))
     .map((f) => ['/' + f.slice(DIST.length + 1).replace(/index\.html$/, ''), parse(readFileSync(f, 'utf8'))]),
 );
-const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : '';
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const home = pages.get('/');
 const launched = Boolean(home.querySelector('link[rel=canonical]'));
@@ -20,7 +21,8 @@ const seen = { title: new Map(), description: new Map() };
 let linkCount = 0;
 
 const exists = (path) => {
-  const clean = decodeURI(path.split(/[?#]/)[0]);
+  if (!path.startsWith(`${BASE}/`)) return false;
+  const clean = decodeURI(path.split(/[?#]/)[0]).slice(BASE.length);
   return pages.has(clean) || (!clean.endsWith('/') && existsSync(join(DIST, clean))) ;
 };
 
@@ -58,10 +60,10 @@ for (const [url, doc] of pages) {
   if (is404) continue;
   if (!robots.startsWith('index')) fail(url, 'not indexable');
   const canonical = get('link[rel=canonical]', 'href');
-  if (canonical !== origin + url) fail(url, `canonical is ${canonical}`);
+  if (canonical !== origin + BASE + url) fail(url, `canonical is ${canonical}`);
   if (!listed.includes(canonical)) fail(url, 'missing from sitemap');
   for (const alt of doc.querySelectorAll('link[hreflang]')) {
-    const peer = pages.get(alt.getAttribute('href').replace(origin, ''));
+    const peer = pages.get(alt.getAttribute('href').replace(origin + BASE, ''));
     if (!peer) fail(url, `hreflang target missing: ${alt.getAttribute('href')}`);
     else if (!peer.querySelectorAll('link[hreflang]').some((l) => l.getAttribute('href') === canonical)) fail(url, 'hreflang not reciprocal');
   }
@@ -72,9 +74,10 @@ for (const [url, doc] of pages) {
     if (!names.includes('داود خالد') || !names.includes('Daoud Khalid')) fail(url, 'Person schema lacks a name');
   } catch (e) { fail(url, `structured data: ${e.message}`); }
 }
-for (const loc of listed) if (!pages.has(loc.replace(origin, ''))) fail('sitemap.xml', `unknown page ${loc}`);
-const robotsTxt = readFileSync(join(DIST, 'robots.txt'), 'utf8');
-if (launched && !robotsTxt.includes(`Sitemap: ${origin}/sitemap.xml`)) fail('robots.txt', 'no sitemap line');
+for (const loc of listed) if (!pages.has(loc.replace(origin + BASE, ''))) fail('sitemap.xml', `unknown page ${loc}`);
+// In a subfolder there is no robots.txt: only the one at the root of a host counts.
+const robotsTxt = launched && !BASE ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
+if (launched && !BASE && !robotsTxt.includes(`Sitemap: ${origin}/sitemap.xml`)) fail('robots.txt', 'no sitemap line');
 
 console.log(`${launched ? 'Launched' : 'Setup'} mode: ${pages.size} pages, ${linkCount} internal links, ${listed.length} sitemap entries`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }

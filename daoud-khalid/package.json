@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "node scripts/copy-cms.mjs && astro build",
     "preview": "astro preview",
+    "publish:github": "node scripts/publish-github.mjs",
     "check": "astro check",
     "status": "node scripts/status.mjs",
     "test": "node scripts/test-site.mjs",

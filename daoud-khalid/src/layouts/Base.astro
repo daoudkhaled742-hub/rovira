@@ -4,7 +4,7 @@ import kufi from '@fontsource-variable/reem-kufi/files/reem-kufi-arabic-wght-nor
 import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import { media } from '../lib/media';
-import { NAME, absolute, launched, localPath, officialProfiles, profile, settings, type Lang } from '../lib/site';
+import { NAME, absolute, base, launched, localPath, officialProfiles, profile, settings, type Lang } from '../lib/site';
 import { pageGraph, type Crumb } from '../lib/schema';
 import { sections, ui, type Section } from '../lib/i18n';
 
@@ -67,7 +67,7 @@ const links = officialProfiles;
     <meta property="og:locale" content={lang === 'ar' ? 'ar_IQ' : 'en_US'} />
     {translated && <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_IQ'} />}
     {launched && <meta property="og:url" content={here} />}
-    <meta property="og:image" content={absolute(ogImage ?? `/og-${lang}.png`)} />
+    <meta property="og:image" content={absolute(ogImage ?? `${base}/og-${lang}.png`)} />
     {!ogImage && <meta property="og:image:width" content="1200" />}
     {!ogImage && <meta property="og:image:height" content="630" />}
     <meta property="og:image:alt" content={ogImage ? title : `${NAME.ar} | ${NAME.en}`} />
@@ -75,9 +75,9 @@ const links = officialProfiles;
     {settings.googleVerification && <meta name="google-site-verification" content={settings.googleVerification} />}
     {settings.bingVerification && <meta name="msvalidate.01" content={settings.bingVerification} />}
     <meta name="theme-color" content="#f5f0e6" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon-96.png`} sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="preload" href={lang === 'ar' ? kufi : jost} as="font" type="font/woff2" crossorigin />
     {launched && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
   </head>

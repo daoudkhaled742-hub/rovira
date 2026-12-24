@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ui } from '../lib/i18n';
+import { localPath } from '../lib/site';
 ---
 <Base lang="ar" path="/404/" {...ui.ar.meta.notFound} noindex translated={false}>
   <div class="wrap page-end">
     <header class="page-head"><h1>{ui.ar.notFound.h1}</h1><p class="lead">{ui.ar.notFound.text}</p></header>
-    <p><a class="button" href="/">{ui.ar.notFound.back}</a></p><br />
-    <p lang="en" dir="ltr">{ui.en.notFound.text} <a href="/en/">{ui.en.notFound.back}</a></p>
+    <p><a class="button" href={localPath('ar')}>{ui.ar.notFound.back}</a></p><br />
+    <p lang="en" dir="ltr">{ui.en.notFound.text} <a href={localPath('en')}>{ui.en.notFound.back}</a></p>
   </div>
 </Base>

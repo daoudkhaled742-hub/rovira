@@ -1,6 +1,8 @@
 // Visits the site the way search and AI crawlers do, without JavaScript.
 // Run: npm run test:crawl -- https://your-domain.com   (or a local preview address)
-const base = new URL(process.argv[2] ?? 'http://localhost:4321').origin;
+const target = new URL(process.argv[2] ?? 'http://localhost:4321');
+const base = target.origin;
+const folder = target.pathname.replace(/\/$/, '');
 const bots = {
   Googlebot: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
   Bingbot: 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
@@ -38,15 +40,17 @@ function parse(text) {
 }
 
 const robots = await fetch(`${base}/robots.txt`);
-if (robots.status !== 200) problems.push(`robots.txt: ${robots.status}`);
-const allowed = parse(await robots.text());
-const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+// A missing robots.txt allows everything. That is normal on a shared host such as github.io.
+if (robots.status === 404 && folder) console.log('No robots.txt at the host root: every crawler is allowed');
+else if (robots.status !== 200) problems.push(`robots.txt: ${robots.status}`);
+const allowed = parse(robots.ok ? await robots.text() : '');
+const sitemap = await (await fetch(`${base}${folder}/sitemap.xml`)).text();
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 if (!paths.length) problems.push('sitemap.xml is empty: the site is still in setup mode (no domain set)');
 
 for (const [bot, agent] of Object.entries(bots)) {
   let good = 0;
-  if (allowed(bot, '/admin/')) problems.push(`${bot}: /admin/ is not excluded`);
+  if (robots.ok && allowed(bot, '/admin/')) problems.push(`${bot}: /admin/ is not excluded`);
   await Promise.all(paths.map(async (path) => {
     if (!allowed(bot, path)) return problems.push(`${bot}: robots.txt blocks ${path}`);
     if (!agent) return good++;

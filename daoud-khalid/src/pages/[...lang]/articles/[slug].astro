@@ -6,7 +6,7 @@ import ArticleList from '../../../components/ArticleList.astro';
 import { getArticles } from '../../../lib/content';
 import { media } from '../../../lib/media';
 import { ui } from '../../../lib/i18n';
-import { NAME, absolute, formatDate, langPaths, localPath, type Lang } from '../../../lib/site';
+import { NAME, absolute, base, formatDate, homeUrl, langPaths, localPath, type Lang } from '../../../lib/site';
 import { whoIs } from '../../../lib/facts';
 import { personRef } from '../../../lib/schema';
 export async function getStaticPaths() {
@@ -29,8 +29,8 @@ const share = cover && (await getImage({ src: cover, width: Math.min(1200, cover
 const url = absolute(localPath(lang, path));
 const posting = {
   '@type': 'BlogPosting', headline: data.title, description: data.description, inLanguage: lang, url, mainEntityOfPage: { '@id': `${url}#webpage` },
-  datePublished: data.date.toISOString(), dateModified: (data.updated ?? data.date).toISOString(), author: { ...personRef(), '@type': 'Person', name: NAME[lang], url: absolute('/') }, publisher: personRef(),
-  image: absolute(share ?? `/og-${lang}.png`),
+  datePublished: data.date.toISOString(), dateModified: (data.updated ?? data.date).toISOString(), author: { ...personRef(), '@type': 'Person', name: NAME[lang], url: homeUrl() }, publisher: personRef(),
+  image: absolute(share ?? `${base}/og-${lang}.png`),
 };
 ---
 <Base lang={lang} path={path} section="articles" title={`${data.title} | ${NAME[lang]}`} description={data.description} schemaExtra={posting} ogType="article" ogImage={share} translated={translated}

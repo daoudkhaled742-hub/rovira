@@ -6,3 +6,4 @@ dist/
 # Copied from node_modules at build time
 public/admin/sveltia-cms.js
 public/admin/chunks/
+dist-github/

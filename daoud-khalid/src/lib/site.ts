@@ -38,8 +38,12 @@ export const siteUrl = readSiteUrl();
  */
 export const launched = siteUrl !== '';
 
+/** Subfolder on GitHub Pages, e.g. "/rovira/daoud". Empty on a domain of its own. */
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export const absolute = (path: string) => siteUrl + path;
-export const localPath = (lang: Lang, path = '/') => (lang === 'en' ? `/en${path}` : path);
+export const homeUrl = () => absolute(localPath('ar'));
+export const localPath = (lang: Lang, path = '/') => base + (lang === 'en' ? `/en${path}` : path);
 
 /** Text in the page language, falling back to the other one when it is missing. */
 export const pick = (text: Both, lang: Lang) => text[lang] || text[lang === 'ar' ? 'en' : 'ar'];

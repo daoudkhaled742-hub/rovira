@@ -1,4 +1,4 @@
-import { absolute, launched } from '../lib/site';
+import { absolute, base, launched } from '../lib/site';
 
 /**
  * Crawlers named explicitly so their access is a stated decision. A crawler that finds its own
@@ -16,5 +16,5 @@ export const GET = () =>
   new Response([
     'User-agent: *', ...rules, '',
     ...named.map((bot) => `User-agent: ${bot}`), ...rules, '',
-    ...(launched ? [`Sitemap: ${absolute('/sitemap.xml')}`, ''] : []),
+    ...(launched ? [`Sitemap: ${absolute(`${base}/sitemap.xml`)}`, ''] : []),
   ].join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
