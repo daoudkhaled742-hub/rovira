@@ -2,6 +2,10 @@
 title: Property photos that make buyers call
 description: Simple advice for photographing your property with a phone and ordering the pictures, so the listing shows the place truthfully and at its best.
 date: 2026-12-22
+takeaways:
+  - Shoot in daylight with the phone straight at chest height.
+  - Order the photos like a visit that starts at the front.
+  - Do not hide obvious defects, because buyers will see them when they visit.
 draft: true
 ---
 

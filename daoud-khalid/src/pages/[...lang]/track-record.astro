@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import Slot from '../../components/Slot.astro';
+import { getProjects } from '../../lib/content';
+import { ui } from '../../lib/i18n';
+import { achievements, expertise, langPaths, localPath, pick, type Lang } from '../../lib/site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const projects = await getProjects();
+const path = '/track-record/';
+const list = achievements.length ? {
+  '@type': 'ItemList', name: t.achievements,
+  itemListElement: achievements.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: pick(a.title, lang), description: pick(a.description, lang) || undefined, url: a.sourceUrl })),
+} : undefined;
+---
+<Base lang={lang} path={path} {...t.meta.trackRecord} schemaExtra={list} crumbs={[{ name: t.h1.trackRecord, path: localPath(lang, path) }]}>
+  <div class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.trackRecord}</h1><p class="lead">{t.leadTrack}</p></header>
+    <section>
+      <h2>{t.nav.expertise}</h2>
+      <div>
+        {expertise.areas.map((a) => <div class="item"><h3>{pick(a.title, lang)}</h3><p>{pick(a.text, lang)}</p></div>)}
+        <a class="text-link" href={localPath(lang, '/expertise/')}>{t.seeExpertise}</a>
+      </div>
+    </section>
+    <section>
+      <h2>{t.h1.projects}</h2>
+      <div>
+        {projects.length ? <ProjectList lang={lang} projects={projects} heading="h3" /> : <Fragment><p>{t.emptyProjects}</p><Slot where="الأعمال والمشاريع">أضف مشاريعك مع رابط يوثق كل مشروع إن وُجد</Slot></Fragment>}
+      </div>
+    </section>
+    <section>
+      <h2>{t.achievements}</h2>
+      <div>
+        {achievements.length ? achievements.map((a) => (
+          <div class="item">
+            <h3>{pick(a.title, lang)}</h3>
+            <p class="muted">{a.date}</p>
+            <p>{pick(a.description, lang)}</p>
+            <p>{t.source}: <a href={a.sourceUrl} rel="noopener" target="_blank">{a.sourceName || new URL(a.sourceUrl).hostname}</a></p>
+          </div>
+        )) : <Fragment><p>{t.emptyAchievements}</p><Slot where="الإنجازات الموثقة">شهادة، تغطية صحفية، مشاركة في فعالية، مع رابط المصدر</Slot></Fragment>}
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  section { border-top: var(--wall) solid var(--ink); padding-block: 32px 64px; display: grid; gap: 20px; }
+  section > div { display: grid; gap: 20px; align-content: start; justify-items: start; min-width: 0; }
+  .item { max-width: 62ch; }
+  @media (min-width: 860px) { section { grid-template-columns: 4fr 8fr; gap: 64px; } }
+</style>

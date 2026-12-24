@@ -68,3 +68,8 @@ button { cursor: pointer; }
 
 /* Arabic type has no italic; slanting it hurts legibility. */
 [lang='ar'] em { font-style: normal; color: var(--muted); }
+
+.prose table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.6; }
+.prose :is(th, td) { overflow-wrap: anywhere; text-align: start; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+.prose thead :is(th, td) { border-bottom: var(--wall) solid var(--ink); }
+.prose td:first-child { color: var(--muted); }

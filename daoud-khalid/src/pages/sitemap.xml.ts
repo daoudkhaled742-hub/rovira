@@ -9,7 +9,7 @@ export async function GET() {
   const en = await getArticles('en');
   const slugs = [...new Set([...ar, ...en].map((a) => a.id))];
   const pages: Page[] = !launched ? [] : [
-    ...['/', ...sections.map((s) => `/${s}/`), '/privacy/'].map((path) => ({ path, langs: ['ar', 'en'] as Lang[] })),
+    ...['/', ...sections.map((s) => `/${s}/`), '/who-is-daoud-khalid/', '/track-record/', '/privacy/'].map((path) => ({ path, langs: ['ar', 'en'] as Lang[] })),
     ...(await getProjects()).map((p) => ({ path: `/projects/${p.id}/`, langs: ['ar', 'en'] as Lang[] })),
     ...slugs.map((id) => {
       const found = { ar: ar.find((a) => a.id === id), en: en.find((a) => a.id === id) };

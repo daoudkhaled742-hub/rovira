@@ -1,4 +1,5 @@
-import { NAME, absolute, localPath, pick, profile, socials, type Lang } from './site';
+import { NAME, absolute, companyUrl, languagesOf, localPath, officialProfiles, pick, profile, type Lang } from './site';
+import { whoIs } from './facts';
 
 type Node = Record<string, unknown>;
 export type Crumb = { name: string; path: string };
@@ -11,25 +12,32 @@ export const personRef = () => ({ '@id': personId() });
 function person(lang: Lang, image?: string): Node {
   const jobTitle = pick(profile.jobTitle, lang);
   const city = pick(profile.city, lang);
-  const sameAs = socials.map((s) => s.url).filter(Boolean);
+  const sameAs = officialProfiles.map((s) => s.url);
+  const company = pick(profile.company.name, lang);
+  const languages = languagesOf(lang);
+  const schools = profile.education.map((e) => pick(e.place, lang)).filter(Boolean);
   return {
     '@type': 'Person',
     '@id': personId(),
     name: NAME[lang],
     alternateName: [NAME[lang === 'ar' ? 'en' : 'ar'], ...profile.nameVariants],
     url: absolute('/'),
-    description: pick(profile.intro, lang),
+    mainEntityOfPage: absolute(localPath(lang, '/who-is-daoud-khalid/')),
+    description: whoIs(lang).summary,
     knowsAbout: lang === 'ar' ? ['التسويق العقاري', 'الاستشارات العقارية', 'العقارات'] : ['Real estate marketing', 'Property consulting', 'Real estate'],
     ...(image && { image: absolute(image) }),
     ...(jobTitle && { jobTitle }),
     ...(city && { workLocation: { '@type': 'Place', name: city } }),
+    ...(company && { worksFor: { '@type': 'Organization', name: company, ...(companyUrl && { url: companyUrl }) } }),
+    ...(languages.length && { knowsLanguage: languages }),
+    ...(schools.length && { alumniOf: schools.map((name) => ({ '@type': 'EducationalOrganization', name })) }),
     ...(sameAs.length && { sameAs }),
   };
 }
 
 export function pageGraph(o: {
   lang: Lang; path: string; type: string; title: string; description: string;
-  personImage?: string; crumbs: Crumb[]; extra?: Node;
+  personImage?: string; dateModified?: string; crumbs: Crumb[]; extra?: Node;
 }): Node {
   const url = absolute(localPath(o.lang, o.path));
   const aboutPerson = o.type === 'ProfilePage';
@@ -40,6 +48,7 @@ export function pageGraph(o: {
       { '@type': 'WebSite', '@id': siteId(), url: absolute('/'), name: NAME[o.lang], alternateName: NAME[o.lang === 'ar' ? 'en' : 'ar'], inLanguage: ['ar', 'en'], publisher: personRef() },
       {
         '@type': o.type, '@id': `${url}#webpage`, url, name: o.title, description: o.description, inLanguage: o.lang, isPartOf: { '@id': siteId() },
+        ...(o.dateModified && { dateModified: o.dateModified }),
         ...(aboutPerson ? { mainEntity: personRef() } : { about: personRef() }),
       },
       ...(o.crumbs.length

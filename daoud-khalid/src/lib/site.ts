@@ -1,6 +1,7 @@
 import settings from '../content/settings.json';
 import profileJson from '../content/profile.json';
 import expertiseJson from '../content/expertise.json';
+import achievementsJson from '../content/achievements.json';
 
 export type Lang = 'ar' | 'en';
 export type Both = { ar: string; en: string };
@@ -9,12 +10,15 @@ type CareerEntry = { period: string; title: Both; place: Both; description: Both
 export const NAME: Both = { ar: 'داود خالد', en: 'Daoud Khalid' };
 const filled = (items: string[]) => items.map((item) => item.trim()).filter(Boolean);
 
-export const profile = { ...profileJson, nameVariants: filled(profileJson.nameVariants) } as Omit<typeof profileJson, 'career' | 'nameVariants'> & {
+export const profile = { ...profileJson, nameVariants: filled(profileJson.nameVariants) } as Omit<typeof profileJson, 'career' | 'education' | 'nameVariants'> & {
   career: CareerEntry[];
+  education: Omit<CareerEntry, 'description'>[];
   nameVariants: string[];
 };
 export const expertise = expertiseJson;
 export { settings };
+
+type Achievement = { title: Both; description: Both; date: string; sourceName: string; sourceUrl: string };
 
 /** Reads a public web address. Throws on a typo, so a wrong domain can never go live unnoticed. */
 function readSiteUrl(): string {
@@ -50,6 +54,19 @@ export const socials = [
   { id: 'tiktok', label: 'TikTok', url: webLink(settings.tiktok) },
   { id: 'linkedin', label: 'LinkedIn', url: webLink(settings.linkedin) },
 ];
+/** Every official account, including the extra ones added in the dashboard. */
+export const officialProfiles = [
+  ...socials,
+  ...(settings.otherProfiles as { label: string; url: string }[]).map((p) => ({ id: 'other', label: p.label, url: webLink(p.url) })),
+].filter((p) => p.url);
+
+/** Only achievements that link to a public source are ever shown. */
+export const achievements = (achievementsJson.items as Achievement[])
+  .filter((a) => webLink(a.sourceUrl))
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+export const languagesOf = (lang: Lang) => pick(profile.languages, lang).split(/[,،]/).map((l) => l.trim()).filter(Boolean);
+export const companyUrl = webLink(profile.company.url);
 
 export const whatsappNumber = settings.whatsapp.replace(/\D/g, '');
 

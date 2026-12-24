@@ -18,6 +18,7 @@
 |---|---|
 | الدومين، الأرقام، الحسابات، رموز Google | `src/content/settings.json` |
 | الصورة، المسمى، النبذة، المسيرة | `src/content/profile.json` |
+| الإنجازات الموثقة (لا تظهر بلا مصدر) | `src/content/achievements.json` |
 | مجالات الخبرة | `src/content/expertise.json` |
 | المقالات | `src/content/articles/ar` و`src/content/articles/en` |
 | المشاريع والمعرض | `src/content/projects` و`src/content/gallery` |
@@ -33,6 +34,7 @@ npm install
 npm run dev      # معاينة محلية
 npm run build    # البناء في dist/
 npm test         # بعد البناء: الروابط، العناوين، hreflang، الخريطة، البيانات المنظمة
+npm run test:crawl -- https://الدومين   # زيارة الموقع كما تزوره محركات البحث والذكاء الاصطناعي
 npm run check    # فحص الأنواع
 npm run status   # ما الذي بقي ناقصاً
 ```
@@ -57,3 +59,11 @@ npm run status   # ما الذي بقي ناقصاً
 1. [Search Console](https://search.google.com/search-console): أضف الدومين وتحقق منه عبر سجل DNS، ثم أرسل `sitemap.xml` واطلب فهرسة `/` و`/en/` و`/about/`.
 2. [Analytics](https://analytics.google.com): أنشئ خاصية ويب وضع المعرّف `G-…` في `analyticsId`. لا يعمل إلا بعد موافقة الزائر.
 3. افحص البيانات المنظمة عبر [Rich Results Test](https://search.google.com/test/rich-results).
+
+## الظهور في إجابات الذكاء الاصطناعي
+
+- صفحة `/who-is-daoud-khalid/` هي المرجع الأساسي. كل جملة فيها تُبنى من `profile.json` و`settings.json` و`expertise.json`، والمعلومة الناقصة لا تظهر.
+- الزواحف المسموح لها مكتوبة بالاسم في `src/pages/robots.txt.ts`، ومنها OAI-SearchBot وGooglebot وClaude-SearchBot. زاحفا التدريب GPTBot وClaudeBot مسموحان أيضاً، ويمكن منعهما دون التأثير في الظهور في البحث.
+- على Cloudflare تأكد أن إعدادات الزواحف تسمح لفئة AI Search، لأن منعها هناك يتجاوز `robots.txt`.
+- أضف الموقع إلى [Bing Webmaster Tools](https://www.bing.com/webmasters) أيضاً.
+- لا يوجد وسم أو ملف يضمن الاستشهاد. ما يساعد هو معلومات متطابقة في كل حساباتك، وذكرك في مواقع مستقلة.

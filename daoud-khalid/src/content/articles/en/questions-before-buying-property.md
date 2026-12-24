@@ -2,6 +2,10 @@
 title: Questions to ask before buying any property
 description: A practical list of questions to settle before you pay a deposit, covering ownership, location, building condition and the real cost.
 date: 2026-12-24
+takeaways:
+  - Verify ownership, mortgages and boundaries on paper before you pay anything.
+  - Visit the property at least twice, at different times of day.
+  - Compare properties by full cost, not by advertised price.
 draft: true
 ---
 

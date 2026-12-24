@@ -28,7 +28,17 @@ collections:
           - { name: facebook, label: Facebook, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
           - { name: tiktok, label: TikTok, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
           - { name: linkedin, label: LinkedIn, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
+          - name: otherProfiles
+            label: حسابات رسمية أخرى
+            label_singular: حساب
+            widget: list
+            required: false
+            hint: "YouTube أو X أو ملف Google للأعمال أو صفحتك في موقع شركتك"
+            fields:
+              - { name: label, label: اسم المنصة, widget: string }
+              - { name: url, label: الرابط الكامل, widget: string, pattern: ['^https://.+$', 'الرابط يبدأ بـ https://'] }
           - { name: googleVerification, label: رمز Google Search Console, widget: string, required: false, hint: "قيمة content فقط من وسم التحقق، ولا تحتاجه إذا تحققت عبر DNS" }
+          - { name: bingVerification, label: رمز Bing Webmaster Tools, widget: string, required: false, hint: "قيمة content فقط من وسم msvalidate.01" }
           - { name: analyticsId, label: معرّف Google Analytics, widget: string, required: false, hint: "مثال: G-XXXXXXXXXX", pattern: ['^(G-[A-Z0-9]+)?$', 'يبدأ المعرّف بـ G-'] }
       - name: profile
         label: النبذة
@@ -38,6 +48,8 @@ collections:
           - { name: nameVariants, label: كتابات أخرى للاسم, widget: list, required: false, hint: "كتابات تستخدمها فعلاً في حساباتك. تظهر لمحركات البحث فقط" }
           - { name: jobTitle, label: المسمى المهني, widget: object, fields: &twoLines [{ name: ar, label: عربي, widget: string, required: false }, { name: en, label: English, widget: string, required: false }] }
           - { widget: object, fields: *twoLines, name: city, label: المدينة }
+          - { name: company, label: جهة العمل, widget: object, fields: [{ widget: object, fields: *twoLines, name: name, label: الاسم }, { name: url, label: رابط الموقع, widget: string, required: false, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }] }
+          - { widget: object, fields: *twoLines, name: languages, label: اللغات, hint: "افصل بين اللغات بفاصلة" }
           - { name: intro, label: التعريف المختصر, widget: object, fields: &twoTexts [{ name: ar, label: عربي, widget: text, required: false }, { name: en, label: English, widget: text, required: false }] }
           - { widget: object, fields: *twoTexts, name: bio, label: النبذة الشخصية, hint: "اترك سطراً فارغاً بين فقرة وأخرى" }
           - name: career
@@ -50,6 +62,32 @@ collections:
               - { widget: object, fields: *twoLines, name: title, label: المنصب }
               - { widget: object, fields: *twoLines, name: place, label: الجهة }
               - { widget: object, fields: *twoTexts, name: description, label: الوصف }
+          - name: education
+            label: التعليم والشهادات
+            label_singular: شهادة
+            widget: list
+            required: false
+            fields:
+              - { name: period, label: الفترة, widget: string }
+              - { widget: object, fields: *twoLines, name: title, label: الشهادة }
+              - { widget: object, fields: *twoLines, name: place, label: الجهة }
+          - { name: updated, label: آخر مراجعة للمعلومات, widget: datetime, type: date, format: YYYY-MM-DD, hint: "حدّثه كلما عدّلت معلوماتك" }
+      - name: achievements
+        label: الإنجازات الموثقة
+        file: daoud-khalid/src/content/achievements.json
+        fields:
+          - name: items
+            label: الإنجازات
+            label_singular: إنجاز
+            widget: list
+            required: false
+            hint: لا يظهر أي إنجاز في الموقع بدون رابط مصدر
+            fields:
+              - { widget: object, fields: *twoLines, name: title, label: الإنجاز }
+              - { widget: object, fields: *twoTexts, name: description, label: الوصف }
+              - { name: date, label: التاريخ, widget: string, hint: "السنة أو السنة والشهر، مثال: 2025-03", pattern: ['^[0-9]{4}(-[0-9]{2}){0,2}$', 'مثال: 2025 أو 2025-03'] }
+              - { name: sourceName, label: اسم المصدر, widget: string }
+              - { name: sourceUrl, label: رابط المصدر, widget: string, pattern: ['^https?://.+$', 'الرابط مطلوب'] }
       - name: expertise
         label: مجالات الخبرة
         file: daoud-khalid/src/content/expertise.json
@@ -83,6 +121,7 @@ collections:
       - { name: description, label: الوصف في Google, widget: text, hint: "جملة أو جملتان، بين 80 و160 حرفاً" }
       - { name: date, label: تاريخ النشر, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: updated, label: تاريخ آخر تحديث, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+      - { name: takeaways, label: الخلاصة, widget: list, required: false, hint: "جملتان إلى أربع تجيب مباشرة عن سؤال المقال", field: { name: point, label: نقطة, widget: string } }
       - { name: cover, label: صورة الغلاف, widget: image, required: false }
       - { name: draft, label: مسودة, widget: boolean, default: true, required: false, hint: "ألغِ الخيار حتى يُنشر المقال" }
       - { name: body, label: النص, widget: markdown, editor_components: [], buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }

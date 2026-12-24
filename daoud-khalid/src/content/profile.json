@@ -1,12 +1,34 @@
 {
   "portrait": "/src/assets/media/daoud-khalid.jpg",
   "nameVariants": [],
-  "jobTitle": { "ar": "", "en": "" },
-  "city": { "ar": "", "en": "" },
+  "jobTitle": {
+    "ar": "",
+    "en": ""
+  },
+  "city": {
+    "ar": "",
+    "en": ""
+  },
+  "company": {
+    "name": {
+      "ar": "",
+      "en": ""
+    },
+    "url": ""
+  },
+  "languages": {
+    "ar": "",
+    "en": ""
+  },
   "intro": {
     "ar": "أعمل في التسويق العقاري والاستشارات العقارية.",
     "en": "I work in real estate marketing and property consulting."
   },
-  "bio": { "ar": "", "en": "" },
-  "career": []
+  "bio": {
+    "ar": "",
+    "en": ""
+  },
+  "career": [],
+  "education": [],
+  "updated": "2026-12-24"
 }

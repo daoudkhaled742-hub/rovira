@@ -13,6 +13,7 @@ const projects = await getProjects();
 <Base lang={lang} path="/projects/" section="projects" {...t.meta.projects} schemaType="CollectionPage" crumbs={[{ name: t.nav.projects, path: localPath(lang, '/projects/') }]}>
   <div class="wrap page-end">
     <header class="page-head"><h1>{t.h1.projects}</h1><p class="lead">{t.lead.projects}</p></header>
+    <p><a class="text-link" href={localPath(lang, '/track-record/')}>{t.h1.trackRecord}</a></p><br />
     {projects.length ? <ProjectList lang={lang} projects={projects} /> : (
       <Fragment><p>{t.emptyProjects}</p><br /><Slot where="الأعمال والمشاريع">أضف مشاريعك: الاسم، الموقع، السنة، دورك، والصور</Slot></Fragment>
     )}

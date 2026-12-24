@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Slot from '../../components/Slot.astro';
 import { ui } from '../../lib/i18n';
-import { langPaths, launched, localPath, settings, socials, whatsappNumber, type Lang } from '../../lib/site';
+import { langPaths, launched, localPath, settings, officialProfiles, socials, whatsappNumber, type Lang } from '../../lib/site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const { email, phone } = settings;
-const links = socials.filter((s) => s.url);
+const links = officialProfiles;
 const canSend = Boolean(whatsappNumber || email);
 const direct = [
   whatsappNumber && { label: t.whatsapp, text: `+${whatsappNumber}`, href: `https://wa.me/${whatsappNumber}` },
@@ -27,7 +27,7 @@ const direct = [
         {links.length > 0 && (
           <section><h2>{t.social}</h2><ul>{links.map((s) => <li><a href={s.url} rel="me noopener" target="_blank" lang="en">{s.label}</a></li>)}</ul></section>
         )}
-        {links.length < 4 && <Slot where="الإعدادات والروابط">روابط {socials.filter((s) => !s.url).map((s) => s.label).join('، ')}</Slot>}
+        {socials.some((s) => !s.url) && <Slot where="الإعدادات والروابط">روابط {socials.filter((s) => !s.url).map((s) => s.label).join('، ')}</Slot>}
       </div>
       {(canSend || !launched) && (
         <form data-contact data-whatsapp={whatsappNumber} data-email={email} data-greeting={t.form.greeting}>

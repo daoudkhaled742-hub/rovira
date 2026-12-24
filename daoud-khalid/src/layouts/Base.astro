@@ -4,7 +4,7 @@ import kufi from '@fontsource-variable/reem-kufi/files/reem-kufi-arabic-wght-nor
 import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import { getImage } from 'astro:assets';
 import { media } from '../lib/media';
-import { NAME, absolute, launched, localPath, profile, settings, socials, type Lang } from '../lib/site';
+import { NAME, absolute, launched, localPath, officialProfiles, profile, settings, type Lang } from '../lib/site';
 import { pageGraph, type Crumb } from '../lib/schema';
 import { sections, ui, type Section } from '../lib/i18n';
 
@@ -31,7 +31,7 @@ const here = absolute(localPath(lang, path));
 const indexable = launched && !noindex;
 const portrait = media(profile.portrait);
 const personImage = portrait && (await getImage({ src: portrait, width: Math.min(1200, portrait.width), format: 'jpg' })).src;
-const graph = pageGraph({ lang, path, type: schemaType, title, description, personImage, crumbs: crumbs.length ? [{ name: t.home, path: localPath(lang) }, ...crumbs] : [], extra: schemaExtra });
+const graph = pageGraph({ lang, path, type: schemaType, title, description, personImage, dateModified: schemaType === 'ProfilePage' ? profile.updated : undefined, crumbs: crumbs.length ? [{ name: t.home, path: localPath(lang) }, ...crumbs] : [], extra: schemaExtra });
 const otherHref = translated ? localPath(other, path) : localPath(other, section ? `/${section}/` : '/');
 const analyticsId = launched && /^G-[A-Z0-9]+$/.test(settings.analyticsId) ? settings.analyticsId : '';
 const csp = [
@@ -40,7 +40,7 @@ const csp = [
   "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   'frame-src https://www.youtube-nocookie.com', "object-src 'none'", "base-uri 'none'", "form-action 'self'",
 ].join('; ');
-const links = socials.filter((s) => s.url);
+const links = officialProfiles;
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
@@ -51,7 +51,7 @@ const links = socials.filter((s) => s.url);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={NAME[lang]} />
-    <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large' : 'noindex'} />
+    <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex'} />
     {indexable && <link rel="canonical" href={here} />}
     {indexable && translated && (
       <Fragment>
@@ -73,6 +73,7 @@ const links = socials.filter((s) => s.url);
     <meta property="og:image:alt" content={ogImage ? title : `${NAME.ar} | ${NAME.en}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {settings.googleVerification && <meta name="google-site-verification" content={settings.googleVerification} />}
+    {settings.bingVerification && <meta name="msvalidate.01" content={settings.bingVerification} />}
     <meta name="theme-color" content="#f5f0e6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
@@ -102,6 +103,8 @@ const links = socials.filter((s) => s.url);
         <p class="names"><span lang="ar" dir="rtl">{NAME.ar}</span><span lang="en" dir="ltr">{NAME.en}</span></p>
         <nav aria-label={t.navLabel}>
           {sections.map((s) => <a href={localPath(lang, `/${s}/`)}>{t.nav[s]}</a>)}
+          <a href={localPath(lang, '/who-is-daoud-khalid/')}>{t.h1.whoIs}</a>
+          <a href={localPath(lang, '/track-record/')}>{t.h1.trackRecord}</a>
         </nav>
         {links.length > 0 && <ul>{links.map((s) => <li><a href={s.url} rel="me noopener" target="_blank" lang="en">{s.label}</a></li>)}</ul>}
         <p class="legal">

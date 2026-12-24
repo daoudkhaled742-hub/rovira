@@ -16,6 +16,7 @@ const article = z.object({
   description: z.string(),
   date: z.coerce.date(),
   updated: optionalDate,
+  takeaways: textList,
   cover: z.string().default(''),
   draft: z.boolean().default(true),
 });

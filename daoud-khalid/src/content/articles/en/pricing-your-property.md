@@ -2,6 +2,10 @@
 title: How to set a realistic price for your property
 description: Clear steps for pricing your property before you list it, and common mistakes that leave a listing online for months without serious offers.
 date: 2026-12-23
+takeaways:
+  - Compare with completed sales, not with listed prices.
+  - What you spent on decoration does not all come back in the price.
+  - Set your advertised price, happy price and minimum before the first call.
 draft: true
 ---
 

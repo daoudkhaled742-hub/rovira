@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "status": "node scripts/status.mjs",
-    "test": "node scripts/test-site.mjs"
+    "test": "node scripts/test-site.mjs",
+    "test:crawl": "node scripts/test-crawl.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.1",
