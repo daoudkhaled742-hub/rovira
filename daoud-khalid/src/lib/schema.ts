@@ -1,4 +1,4 @@
-import { NAME, absolute, companyUrl, homeUrl, languagesOf, localPath, officialProfiles, pick, profile, type Lang } from './site';
+import { NAME, absolute, companyAccounts, companyUrl, homeUrl, languagesOf, localPath, officialProfiles, pick, profile, type Lang } from './site';
 import { whoIs } from './facts';
 
 type Node = Record<string, unknown>;
@@ -28,7 +28,7 @@ function person(lang: Lang, image?: string): Node {
     ...(image && { image: absolute(image) }),
     ...(jobTitle && { jobTitle }),
     ...(city && { workLocation: { '@type': 'Place', name: city } }),
-    ...(company && { worksFor: { '@type': 'Organization', name: company, ...(companyUrl && { url: companyUrl }) } }),
+    ...(company && { worksFor: { '@type': 'Organization', name: company, ...(companyUrl && { url: companyUrl }), ...(companyAccounts.length && { sameAs: companyAccounts.map((a) => a.url) }) } }),
     ...(languages.length && { knowsLanguage: languages }),
     ...(schools.length && { alumniOf: schools.map((name) => ({ '@type': 'EducationalOrganization', name })) }),
     ...(sameAs.length && { sameAs }),

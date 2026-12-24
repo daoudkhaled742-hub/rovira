@@ -6,7 +6,7 @@ import ArticleList from '../../components/ArticleList.astro';
 import { getArticles } from '../../lib/content';
 import { whoIs } from '../../lib/facts';
 import { ui } from '../../lib/i18n';
-import { formatDate, langPaths, launched, localPath, officialProfiles, paragraphs, pick, profile, type Lang } from '../../lib/site';
+import { companyAccounts, formatDate, langPaths, launched, localPath, officialProfiles, paragraphs, pick, profile, type Lang } from '../../lib/site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -44,6 +44,13 @@ const faq = { '@type': 'FAQPage', inLanguage: lang, mainEntity: questions.map(({
       <section class="block">
         <h2>{t.social}</h2>
         {officialProfiles.length > 0 ? <ul class="links">{officialProfiles.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)}</ul> : <Slot where="الإعدادات والروابط">روابط حساباتك الرسمية، وهي أهم ما يؤكد هويتك لمحركات البحث</Slot>}
+      </section>
+    )}
+
+    {companyAccounts.length > 0 && (
+      <section class="block">
+        <h2>{t.companySocial} {pick(profile.company.name, lang)}</h2>
+        <ul class="links">{companyAccounts.map((s) => <li><a href={s.url} rel="noopener" target="_blank" lang="en">{s.label}</a></li>)}</ul>
       </section>
     )}
 

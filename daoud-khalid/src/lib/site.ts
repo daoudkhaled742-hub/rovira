@@ -71,6 +71,8 @@ export const achievements = (achievementsJson.items as Achievement[])
 
 export const languagesOf = (lang: Lang) => pick(profile.languages, lang).split(/[,،]/).map((l) => l.trim()).filter(Boolean);
 export const companyUrl = webLink(profile.company.url);
+/** Accounts of the company, kept apart from the personal ones so the two identities are not mixed up. */
+export const companyAccounts = ((profile.company.accounts ?? []) as { label: string; url: string }[]).filter((a) => a.label && webLink(a.url));
 
 export const whatsappNumber = settings.whatsapp.replace(/\D/g, '');
 

@@ -50,7 +50,7 @@ export const ui = {
     emptyGallery: 'ستُنشر الصور والفيديوهات هنا قريباً.',
     emptyArticles: 'ستُنشر المقالات هنا قريباً.',
     play: 'تشغيل الفيديو', open: 'عرض الصورة', close: 'إغلاق', watch: 'مشاهدة الفيديو',
-    channels: 'وسائل التواصل', whatsapp: 'واتساب', phone: 'اتصال', email: 'البريد الإلكتروني', social: 'حساباتي',
+    channels: 'وسائل التواصل', whatsapp: 'واتساب', phone: 'اتصال', email: 'البريد الإلكتروني', social: 'حساباتي', companySocial: 'حسابات',
     form: {
       title: 'اكتب رسالتك', name: 'الاسم', topic: 'الموضوع', message: 'الرسالة',
       topics: ['شراء عقار', 'بيع عقار', 'تسويق عقار', 'استشارة عقارية', 'موضوع آخر'],
@@ -114,7 +114,7 @@ export const ui = {
     emptyGallery: 'Photos and videos will be published here soon.',
     emptyArticles: 'Articles will be published here soon.',
     play: 'Play video', open: 'View photo', close: 'Close', watch: 'Watch video',
-    channels: 'Contact details', whatsapp: 'WhatsApp', phone: 'Call', email: 'Email', social: 'My accounts',
+    channels: 'Contact details', whatsapp: 'WhatsApp', phone: 'Call', email: 'Email', social: 'My accounts', companySocial: 'Accounts of',
     form: {
       title: 'Write your message', name: 'Name', topic: 'Topic', message: 'Message',
       topics: ['Buying a property', 'Selling a property', 'Marketing a property', 'Property advice', 'Something else'],

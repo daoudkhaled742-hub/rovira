@@ -48,7 +48,7 @@ collections:
           - { name: nameVariants, label: كتابات أخرى للاسم, widget: list, required: false, hint: "كتابات تستخدمها فعلاً في حساباتك. تظهر لمحركات البحث فقط" }
           - { name: jobTitle, label: المسمى المهني, widget: object, fields: &twoLines [{ name: ar, label: عربي, widget: string, required: false }, { name: en, label: English, widget: string, required: false }] }
           - { widget: object, fields: *twoLines, name: city, label: المدينة }
-          - { name: company, label: جهة العمل, widget: object, fields: [{ widget: object, fields: *twoLines, name: name, label: الاسم }, { name: url, label: رابط الموقع, widget: string, required: false, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }] }
+          - { name: company, label: جهة العمل, widget: object, fields: [{ widget: object, fields: *twoLines, name: name, label: الاسم }, { name: url, label: رابط الموقع, widget: string, required: false, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }, { name: accounts, label: حسابات الشركة, widget: list, required: false, fields: [{ name: label, label: الاسم, widget: string }, { name: url, label: الرابط, widget: string, pattern: ['^https://.+$', 'الرابط يبدأ بـ https://'] }] }] }
           - { widget: object, fields: *twoLines, name: languages, label: اللغات, hint: "افصل بين اللغات بفاصلة" }
           - { name: intro, label: التعريف المختصر, widget: object, fields: &twoTexts [{ name: ar, label: عربي, widget: text, required: false }, { name: en, label: English, widget: text, required: false }] }
           - { widget: object, fields: *twoTexts, name: bio, label: النبذة الشخصية, hint: "اترك سطراً فارغاً بين فقرة وأخرى" }

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Slot from '../../components/Slot.astro';
 import { ui } from '../../lib/i18n';
-import { langPaths, launched, localPath, settings, officialProfiles, socials, whatsappNumber, type Lang } from '../../lib/site';
+import { companyAccounts, langPaths, launched, localPath, pick, profile, settings, officialProfiles, socials, whatsappNumber, type Lang } from '../../lib/site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -26,6 +26,9 @@ const direct = [
         {!direct.length && <Slot where="الإعدادات والروابط">رقم الواتساب، رقم الهاتف، والبريد الإلكتروني</Slot>}
         {links.length > 0 && (
           <section><h2>{t.social}</h2><ul>{links.map((s) => <li><a href={s.url} rel="me noopener" target="_blank" lang="en">{s.label}</a></li>)}</ul></section>
+        )}
+        {companyAccounts.length > 0 && (
+          <section><h2>{t.companySocial} {pick(profile.company.name, lang)}</h2><ul>{companyAccounts.map((s) => <li><a href={s.url} rel="noopener" target="_blank" lang="en">{s.label}</a></li>)}</ul></section>
         )}
         {socials.some((s) => !s.url) && <Slot where="الإعدادات والروابط">روابط {socials.filter((s) => !s.url).map((s) => s.label).join('، ')}</Slot>}
       </div>

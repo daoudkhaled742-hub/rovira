@@ -14,7 +14,17 @@
       "ar": "شركة روڤيرا العقارية",
       "en": "Rovira Real Estate"
     },
-    "url": ""
+    "url": "",
+    "accounts": [
+      {
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@.rovira.real.estate"
+      },
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/profile.php?id=61579533292804"
+      }
+    ]
   },
   "languages": {
     "ar": "العربية",
