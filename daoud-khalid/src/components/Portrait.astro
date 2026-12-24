@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { media } from '../lib/media';
+import { launched, profile, type Lang } from '../lib/site';
+import { ui } from '../lib/i18n';
+interface Props { lang: Lang; eager?: boolean; sizes: string }
+const { lang, eager = false, sizes } = Astro.props;
+const image = media(profile.portrait);
+---
+{image ? (
+  <Image src={image} alt={ui[lang].portraitAlt} widths={[400, 640, 900, 1200]} sizes={sizes} format="webp" quality={80} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class="portrait" />
+) : (
+  <div class="portrait blank">
+    <span aria-hidden="true" lang="ar">د</span>
+    {!launched && <p lang="ar" dir="rtl" data-slot>مكان صورتك الشخصية<br />لوحة التحكم ← النبذة</p>}
+  </div>
+)}
+<style>
+  .portrait { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .blank { position: relative; background: var(--brown); color: var(--ivory); display: grid; place-items: center; overflow: hidden; min-height: 280px; container-type: size; }
+  .blank span { font: 400 min(80cqh, 110cqw)/1 'Reem Kufi', sans-serif; opacity: 0.16; }
+  .blank p { position: absolute; inset-inline: 16px; bottom: 16px; text-align: center; border: 2px dashed currentColor; padding: 10px; font-size: 0.95rem; line-height: 1.7; }
+</style>

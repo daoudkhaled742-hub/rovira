@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import Slot from '../../../components/Slot.astro';
+import { getArticles } from '../../../lib/content';
+import { ui } from '../../../lib/i18n';
+import { langPaths, localPath, type Lang } from '../../../lib/site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const articles = await getArticles(lang);
+---
+<Base lang={lang} path="/articles/" section="articles" {...t.meta.articles} schemaType="CollectionPage" crumbs={[{ name: t.nav.articles, path: localPath(lang, '/articles/') }]}>
+  <div class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.articles}</h1><p class="lead">{t.lead.articles}</p></header>
+    {articles.some((a) => a.data.draft) && <Fragment><Slot where="المقالات">هذه مسودات تُنشر باسمك. راجعها وعدّلها، ثم ألغِ خيار «مسودة» لكل مقال توافق عليه.</Slot><br /></Fragment>}
+    {articles.length ? <ArticleList lang={lang} articles={articles} /> : <p>{t.emptyArticles}</p>}
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+{
+  "areas": [
+    {
+      "title": { "ar": "التسويق العقاري", "en": "Real estate marketing" },
+      "text": {
+        "ar": "تقديم العقار للمشتري المناسب بصورة صادقة وواضحة، من تحديد الفئة المستهدفة إلى نشر الإعلان ومتابعة نتائجه.",
+        "en": "Presenting a property honestly and clearly to the right buyer, from defining the audience to publishing the listing and following its results."
+      },
+      "points": {
+        "ar": ["تحديد نقاط قوة العقار والمشتري المناسب له", "تصوير العقار وإعداد المحتوى المرئي", "كتابة الإعلان ونشره على المنصات المناسبة"],
+        "en": ["Identifying a property's strengths and its likely buyer", "Property photography and video content", "Writing the listing and publishing it on the right platforms"]
+      }
+    },
+    {
+      "title": { "ar": "الاستشارات العقارية", "en": "Property consulting" },
+      "text": {
+        "ar": "مساعدة المشتري أو البائع أو المستثمر على فهم خياراته ومقارنتها قبل اتخاذ القرار.",
+        "en": "Helping buyers, sellers and investors understand and compare their options before they decide."
+      },
+      "points": {
+        "ar": ["فهم الاحتياج والميزانية قبل البحث", "مقارنة العقارات والمواقع والأسعار", "ترتيب الأسئلة والوثائق المطلوب التحقق منها"],
+        "en": ["Understanding needs and budget before the search", "Comparing properties, locations and prices", "Organising the questions to ask and documents to verify"]
+      }
+    }
+  ]
+}

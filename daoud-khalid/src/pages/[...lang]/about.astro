@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portrait from '../../components/Portrait.astro';
+import Slot from '../../components/Slot.astro';
+import { ui } from '../../lib/i18n';
+import { langPaths, launched, localPath, paragraphs, pick, profile, type Lang } from '../../lib/site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const bio = paragraphs(pick(profile.bio, lang));
+const facts = [pick(profile.jobTitle, lang), pick(profile.city, lang)].filter(Boolean);
+---
+<Base lang={lang} path="/about/" section="about" {...t.meta.about} schemaType="ProfilePage" ogType="profile" crumbs={[{ name: t.nav.about, path: localPath(lang, '/about/') }]}>
+  <article class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.about}</h1><p class="lead">{pick(profile.intro, lang)}</p></header>
+    <div class="cols">
+      <div class="frame"><Portrait lang={lang} eager sizes="(min-width: 860px) 38vw, 100vw" /></div>
+      <div class="prose">
+        {facts.length > 0 && <p><strong>{facts.join(lang === 'ar' ? '، ' : ', ')}</strong></p>}
+        {!pick(profile.jobTitle, lang) && <Slot where="النبذة">المسمى المهني والمدينة</Slot>}
+        {bio.map((p) => <p>{p}</p>)}
+        {!bio.length && <Slot where="النبذة">نبذتك الشخصية: من أنت، كيف بدأت في العقارات، وما الذي يميز عملك</Slot>}
+        <p><a class="text-link" href={localPath(lang, '/contact/')}>{t.writeMe}</a></p>
+      </div>
+    </div>
+    {(profile.career.length > 0 || !launched) && (
+      <section class="career">
+        <h2>{t.career}</h2>
+        {profile.career.length ? (
+          <ol>
+            {profile.career.map((c) => (
+              <li>
+                <p class="period">{c.period}</p>
+                <div><h3>{pick(c.title, lang)}</h3><p class="muted">{pick(c.place, lang)}</p><p>{pick(c.description, lang)}</p></div>
+              </li>
+            ))}
+          </ol>
+        ) : <Slot where="النبذة">محطات عملك: الفترة، المنصب، الجهة، والوصف</Slot>}
+      </section>
+    )}
+  </article>
+</Base>
+<style>
+  .cols { display: grid; gap: 40px; }
+  .frame { border: var(--wall) solid var(--ink); aspect-ratio: 4 / 5; max-height: 640px; width: 100%; }
+  .career { margin-top: var(--section); display: grid; gap: 28px; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--line); padding-block: 24px; display: grid; gap: 4px 40px; }
+  li:first-child { border-top: var(--wall) solid var(--ink); }
+  .period { font: 400 1.35rem/1.4 var(--display); color: var(--brown); }
+  li div { max-width: 62ch; }
+  @media (min-width: 860px) { .cols { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; } li { grid-template-columns: 5fr 7fr; } }
+</style>

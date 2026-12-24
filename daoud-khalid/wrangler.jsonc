@@ -1,0 +1,10 @@
+{
+  // Used by Cloudflare: publishes the built "dist" folder as a static site.
+  "name": "daoud-khalid",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "daoud-khalid",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/copy-cms.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "status": "node scripts/status.mjs",
+    "test": "node scripts/test-site.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/reem-kufi": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@sveltia/cms": "^5.22.0",
+    "@types/node": "^26.6.12",
+    "node-html-parser": "^9.0.23",
+    "typescript": "^6.0.3"
+  }
+}

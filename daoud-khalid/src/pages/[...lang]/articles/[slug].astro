@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import { getArticles } from '../../../lib/content';
+import { media } from '../../../lib/media';
+import { ui } from '../../../lib/i18n';
+import { NAME, absolute, formatDate, langPaths, localPath, type Lang } from '../../../lib/site';
+import { personRef } from '../../../lib/schema';
+export async function getStaticPaths() {
+  const all = { ar: await getArticles('ar'), en: await getArticles('en') };
+  return langPaths().flatMap(({ params, props }) =>
+    all[props.lang].map((article) => ({
+      params: { ...params, slug: article.id },
+      props: { ...props, article, translated: all[props.lang === 'ar' ? 'en' : 'ar'].some((a) => a.id === article.id), more: all[props.lang].filter((a) => a.id !== article.id).slice(0, 3) },
+    })),
+  );
+}
+type Article = Awaited<ReturnType<typeof getArticles>>[number];
+const { lang, article, translated, more } = Astro.props as { lang: Lang; article: Article; translated: boolean; more: Article[] };
+const { data, id } = article;
+const t = ui[lang];
+const { Content } = await render(article);
+const path = `/articles/${id}/`;
+const cover = media(data.cover);
+const share = cover && (await getImage({ src: cover, width: Math.min(1200, cover.width), format: 'jpg' })).src;
+const url = absolute(localPath(lang, path));
+const posting = {
+  '@type': 'BlogPosting', headline: data.title, description: data.description, inLanguage: lang, url, mainEntityOfPage: { '@id': `${url}#webpage` },
+  datePublished: data.date.toISOString(), dateModified: (data.updated ?? data.date).toISOString(), author: { ...personRef(), '@type': 'Person', name: NAME[lang], url: absolute('/') }, publisher: personRef(),
+  image: absolute(share ?? `/og-${lang}.png`),
+};
+---
+<Base lang={lang} path={path} section="articles" title={`${data.title} | ${NAME[lang]}`} description={data.description} schemaExtra={posting} ogType="article" ogImage={share} translated={translated}
+  crumbs={[{ name: t.nav.articles, path: localPath(lang, '/articles/') }, { name: data.title, path: localPath(lang, path) }]}>
+  <article class="wrap">
+    <header class="page-head">
+      <h1>{data.title}</h1>
+      <p class="muted">
+        {t.by} <a href={localPath(lang, '/about/')} rel="author">{NAME[lang]}</a>{lang === 'ar' ? '، ' : ', '}<time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+        {data.updated && <span>({t.updated} {formatDate(data.updated, lang)})</span>}
+        {data.draft && <strong> ({t.draft})</strong>}
+      </p>
+    </header>
+    {cover && <Image src={cover} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 1000px) 900px, 100vw" format="webp" loading="eager" fetchpriority="high" class="cover" />}
+    <div class="prose"><Content /></div>
+    <p class="end"><a class="button" href={localPath(lang, '/contact/')}>{t.writeMe}</a></p>
+  </article>
+  {more.length > 0 && <aside class="wrap page-end"><h2>{t.more}</h2><br /><ArticleList lang={lang} articles={more} heading="h3" /></aside>}
+</Base>
+<style>
+  .page-head h1 { max-width: 24ch; }
+  .cover { width: 100%; max-width: 960px; margin-bottom: 40px; border: var(--wall) solid var(--ink); }
+  .prose { font-size: 1.125rem; }
+  .end { padding-block: 48px var(--section); }
+</style>

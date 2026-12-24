@@ -1,0 +1,15 @@
+---
+/** Marks an empty spot for the site owner. Disappears by itself once the site has a domain. */
+import { launched } from '../lib/site';
+interface Props { where: string }
+const { where } = Astro.props;
+---
+{!launched && (
+  <p class="slot" lang="ar" dir="rtl" data-slot>
+    <strong><slot /></strong>
+    <span>لوحة التحكم ← {where}</span>
+  </p>
+)}
+<style>
+  .slot { border: 2px dashed var(--brown); color: var(--brown); background: var(--white); padding: 14px 18px; display: grid; font: 400 0.95rem/1.7 var(--body); max-width: 62ch; text-align: start; }
+</style>

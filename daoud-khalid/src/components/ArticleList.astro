@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, localPath, type Lang } from '../lib/site';
+import { ui } from '../lib/i18n';
+interface Props { lang: Lang; articles: (CollectionEntry<'articlesAr'> | CollectionEntry<'articlesEn'>)[]; heading?: 'h2' | 'h3' }
+const { lang, articles, heading: Heading = 'h2' } = Astro.props;
+---
+<ul>
+  {articles.map((a) => (
+    <li>
+      <Heading><a href={localPath(lang, `/articles/${a.id}/`)}>{a.data.title}</a></Heading>
+      <p>{a.data.description}</p>
+      <time datetime={a.data.date.toISOString().slice(0, 10)}>{formatDate(a.data.date, lang)}{a.data.draft && <b> ({ui[lang].draft})</b>}</time>
+    </li>
+  ))}
+</ul>
+<style>
+  li { display: grid; gap: 8px 40px; padding-block: 28px; border-top: 1px solid var(--line); grid-template-columns: 1fr; }
+  li:first-child { border-top: var(--wall) solid var(--ink); }
+  li > :is(h2, h3) { font-size: 1.5rem; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  p, time { color: var(--muted); }
+  time { font-size: 0.95rem; }
+  b { color: var(--brown); }
+  @media (min-width: 860px) {
+    li { grid-template-columns: 5fr 5fr auto; align-items: baseline; }
+    time { min-width: 11ch; text-align: end; }
+  }
+</style>

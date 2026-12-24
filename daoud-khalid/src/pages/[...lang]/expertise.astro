@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../lib/i18n';
+import { NAME, absolute, expertise, langPaths, localPath, pick, type Lang } from '../../lib/site';
+import { personRef } from '../../lib/schema';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const services = {
+  '@type': 'ItemList',
+  itemListElement: expertise.areas.map((a, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'Service', name: pick(a.title, lang), description: pick(a.text, lang), provider: personRef(), url: absolute(localPath(lang, '/expertise/')) },
+  })),
+};
+---
+<Base lang={lang} path="/expertise/" section="expertise" {...t.meta.expertise} schemaExtra={services} crumbs={[{ name: t.nav.expertise, path: localPath(lang, '/expertise/') }]}>
+  <div class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.expertise}</h1><p class="lead">{NAME[lang]}{lang === 'ar' ? '، ' : ', '}{t.rooms.expertise}</p></header>
+    {expertise.areas.map((a) => (
+      <section>
+        <h2>{pick(a.title, lang)}</h2>
+        <div>
+          <p class="text">{pick(a.text, lang)}</p>
+          <ul>{(a.points[lang].length ? a.points[lang] : a.points.ar).map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </section>
+    ))}
+    <a class="button" href={localPath(lang, '/contact/')}>{t.writeMe}</a>
+  </div>
+</Base>
+<style>
+  section { border-top: var(--wall) solid var(--ink); padding-block: 32px 72px; display: grid; gap: 20px; }
+  .text { font-size: 1.25rem; max-width: 52ch; }
+  ul { margin-top: 24px; max-width: 62ch; }
+  li { padding-block: 14px; border-top: 1px solid var(--line); }
+  @media (min-width: 860px) { section { grid-template-columns: 5fr 7fr; gap: 64px; } }
+</style>

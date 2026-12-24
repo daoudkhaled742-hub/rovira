@@ -1,0 +1,136 @@
+# Dashboard settings. If the site moves to its own repository, change "repo" and
+# remove the "daoud-khalid/" prefix from every path below.
+backend:
+  name: github
+  repo: daoudkhaled742-hub/rovira
+  branch: main
+
+media_folder: daoud-khalid/src/assets/media
+public_folder: /src/assets/media
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: main
+    label: الموقع
+    files:
+      - name: settings
+        label: الإعدادات والروابط
+        file: daoud-khalid/src/content/settings.json
+        fields:
+          - { name: siteUrl, label: الدومين, widget: string, required: false, hint: "مثال: https://example.com — إضافته تنهي وضع التجهيز وتسمح لـ Google بفهرسة الموقع", pattern: ['^(https://[A-Za-z0-9.-]+/?)?$', 'اكتب العنوان كاملاً ويبدأ بـ https://'] }
+          - { name: email, label: البريد الإلكتروني, widget: string, required: false }
+          - { name: phone, label: رقم الهاتف, widget: string, required: false, hint: "بالصيغة الدولية، مثال: +964 7XX XXX XXXX" }
+          - { name: whatsapp, label: رقم الواتساب, widget: string, required: false, hint: "أرقام فقط مع رمز البلد وبدون صفر، مثال: 9647XXXXXXXXX", pattern: ['^([1-9][0-9]{9,14})?$', 'أرقام فقط، تبدأ برمز البلد'] }
+          - { name: instagram, label: Instagram, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
+          - { name: facebook, label: Facebook, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
+          - { name: tiktok, label: TikTok, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
+          - { name: linkedin, label: LinkedIn, widget: string, required: false, hint: الرابط الكامل, pattern: ['^(https://.+)?$', 'الرابط يبدأ بـ https://'] }
+          - { name: googleVerification, label: رمز Google Search Console, widget: string, required: false, hint: "قيمة content فقط من وسم التحقق، ولا تحتاجه إذا تحققت عبر DNS" }
+          - { name: analyticsId, label: معرّف Google Analytics, widget: string, required: false, hint: "مثال: G-XXXXXXXXXX", pattern: ['^(G-[A-Z0-9]+)?$', 'يبدأ المعرّف بـ G-'] }
+      - name: profile
+        label: النبذة
+        file: daoud-khalid/src/content/profile.json
+        fields:
+          - { name: portrait, label: الصورة الشخصية, widget: image, required: false, hint: "صورة عمودية بعرض 1200 بكسل أو أكثر" }
+          - { name: nameVariants, label: كتابات أخرى للاسم, widget: list, required: false, hint: "كتابات تستخدمها فعلاً في حساباتك. تظهر لمحركات البحث فقط" }
+          - { name: jobTitle, label: المسمى المهني, widget: object, fields: &twoLines [{ name: ar, label: عربي, widget: string, required: false }, { name: en, label: English, widget: string, required: false }] }
+          - { widget: object, fields: *twoLines, name: city, label: المدينة }
+          - { name: intro, label: التعريف المختصر, widget: object, fields: &twoTexts [{ name: ar, label: عربي, widget: text, required: false }, { name: en, label: English, widget: text, required: false }] }
+          - { widget: object, fields: *twoTexts, name: bio, label: النبذة الشخصية, hint: "اترك سطراً فارغاً بين فقرة وأخرى" }
+          - name: career
+            label: المسيرة المهنية
+            label_singular: محطة
+            widget: list
+            required: false
+            fields:
+              - { name: period, label: الفترة, widget: string, hint: "مثال: 2020 – 2023" }
+              - { widget: object, fields: *twoLines, name: title, label: المنصب }
+              - { widget: object, fields: *twoLines, name: place, label: الجهة }
+              - { widget: object, fields: *twoTexts, name: description, label: الوصف }
+      - name: expertise
+        label: مجالات الخبرة
+        file: daoud-khalid/src/content/expertise.json
+        fields:
+          - name: areas
+            label: المجالات
+            label_singular: مجال
+            widget: list
+            fields:
+              - { widget: object, fields: *twoLines, name: title, label: العنوان }
+              - { widget: object, fields: *twoTexts, name: text, label: الوصف }
+              - name: points
+                label: النقاط
+                widget: object
+                fields:
+                  - { name: ar, label: عربي, widget: list, field: { name: point, label: نقطة, widget: string } }
+                  - { name: en, label: English, widget: list, field: { name: point, label: Point, widget: string } }
+
+  - name: articles_ar
+    label: المقالات (عربي)
+    label_singular: مقال
+    folder: daoud-khalid/src/content/articles/ar
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{fields.address}}'
+    description: لربط المقال بترجمته، استخدم العنوان نفسه في الرابط باللغتين.
+    fields: &articleFields
+      - { name: title, label: العنوان, widget: string }
+      - { name: address, label: العنوان في الرابط, widget: string, required: false, hint: "أحرف إنكليزية صغيرة وشرطات فقط، مثال: buying-first-home. مطلوب للمقال الجديد", pattern: ['^([a-z0-9]+(-[a-z0-9]+)*)?$', 'أحرف إنكليزية صغيرة وأرقام وشرطات فقط'] }
+      - { name: description, label: الوصف في Google, widget: text, hint: "جملة أو جملتان، بين 80 و160 حرفاً" }
+      - { name: date, label: تاريخ النشر, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: updated, label: تاريخ آخر تحديث, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+      - { name: cover, label: صورة الغلاف, widget: image, required: false }
+      - { name: draft, label: مسودة, widget: boolean, default: true, required: false, hint: "ألغِ الخيار حتى يُنشر المقال" }
+      - { name: body, label: النص, widget: markdown, editor_components: [], buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list] }
+
+  - name: articles_en
+    label: المقالات (English)
+    label_singular: مقال
+    folder: daoud-khalid/src/content/articles/en
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{fields.address}}'
+    fields: *articleFields
+
+  - name: projects
+    label: الأعمال والمشاريع
+    label_singular: مشروع
+    folder: daoud-khalid/src/content/projects
+    create: true
+    extension: json
+    format: json
+    slug: '{{fields.address}}'
+    summary: '{{title.ar}}'
+    fields:
+      - { widget: object, fields: *twoLines, name: title, label: اسم المشروع }
+      - { name: address, label: العنوان في الرابط, widget: string, hint: "أحرف إنكليزية صغيرة وشرطات فقط", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'أحرف إنكليزية صغيرة وأرقام وشرطات فقط'] }
+      - { widget: object, fields: *twoTexts, name: summary, label: وصف مختصر }
+      - { widget: object, fields: *twoLines, name: role, label: دورك في المشروع }
+      - { widget: object, fields: *twoLines, name: location, label: الموقع }
+      - { name: year, label: السنة, widget: string, required: false }
+      - { name: cover, label: الصورة الرئيسية, widget: image, required: false }
+      - { name: images, label: صور إضافية, widget: list, required: false, field: { name: image, label: صورة, widget: image } }
+      - { widget: object, fields: *twoTexts, name: body, label: التفاصيل, hint: "اترك سطراً فارغاً بين فقرة وأخرى" }
+      - { name: link, label: رابط خارجي, widget: string, required: false, pattern: ['^(https?://.+)?$', 'الرابط يبدأ بـ https://'] }
+      - { name: order, label: الترتيب, widget: number, default: 100, required: false, hint: "الرقم الأصغر يظهر أولاً" }
+      - { name: draft, label: مسودة, widget: boolean, default: false, required: false }
+
+  - name: gallery
+    label: معرض الصور والفيديو
+    label_singular: عنصر
+    folder: daoud-khalid/src/content/gallery
+    create: true
+    extension: json
+    format: json
+    slug: '{{year}}{{month}}{{day}}-{{uuid_short}}'
+    summary: '{{title.ar}}'
+    fields:
+      - { widget: object, fields: *twoLines, name: title, label: العنوان }
+      - { name: image, label: الصورة, widget: image, required: false, hint: "صورة المعرض، أو غلاف الفيديو" }
+      - { name: video, label: رابط الفيديو, widget: string, required: false, hint: "YouTube يعمل داخل الموقع، والروابط الأخرى تُفتح في صفحتها", pattern: ['^(https?://.+)?$', 'الرابط يبدأ بـ https://'] }
+      - { name: date, label: التاريخ, widget: datetime, type: date, format: YYYY-MM-DD }

@@ -1,0 +1,52 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import { getProjects } from '../../../lib/content';
+import { media } from '../../../lib/media';
+import { ui } from '../../../lib/i18n';
+import { NAME, absolute, langPaths, localPath, paragraphs, pick, type Lang } from '../../../lib/site';
+import { personRef } from '../../../lib/schema';
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return langPaths().flatMap(({ params, props }) => projects.map((project) => ({ params: { ...params, slug: project.id }, props: { ...props, project } })));
+}
+type Props = { lang: Lang; project: Awaited<ReturnType<typeof getProjects>>[number] };
+const { lang, project } = Astro.props as Props;
+const { data, id } = project;
+const t = ui[lang];
+const title = pick(data.title, lang);
+const summary = pick(data.summary, lang);
+const description = summary || `${title}: ${t.meta.projects.description}`;
+const path = `/projects/${id}/`;
+const cover = media(data.cover);
+const share = cover && (await getImage({ src: cover, width: Math.min(1200, cover.width), format: 'jpg' })).src;
+const facts = [[t.role, pick(data.role, lang)], [t.location, pick(data.location, lang)], [t.year, data.year]].filter(([, v]) => v);
+const work = { '@type': 'CreativeWork', name: title, description: summary || undefined, contributor: personRef(), url: absolute(localPath(lang, path)), ...(share && { image: absolute(share) }) };
+---
+<Base lang={lang} path={path} section="projects" title={`${title} | ${NAME[lang]}`} description={description} schemaExtra={work} ogImage={share}
+  crumbs={[{ name: t.nav.projects, path: localPath(lang, '/projects/') }, { name: title, path: localPath(lang, path) }]}>
+  <article class="wrap page-end">
+    <header class="page-head"><h1>{title}</h1>{summary && <p class="lead">{summary}</p>}</header>
+    {cover && <Image src={cover} alt={title} widths={[640, 1000, 1400, 2000]} sizes="(min-width: 1360px) 1250px, 100vw" format="webp" loading="eager" fetchpriority="high" class="cover" />}
+    <div class="cols">
+      <dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div class="prose">
+        {paragraphs(pick(data.body, lang)).map((p) => <p>{p}</p>)}
+        {data.link && <p><a class="text-link" href={data.link} rel="noopener" target="_blank">{t.projectLink}</a></p>}
+      </div>
+    </div>
+    <div class="images">
+      {data.images.map((path, i) => { const img = media(path); return img && <Image src={img} alt={`${title} (${i + 1})`} widths={[480, 800, 1200]} sizes="(min-width: 760px) 50vw, 100vw" format="webp" loading="lazy" />; })}
+    </div>
+    <p><a class="text-link" href={localPath(lang, '/projects/')}>{t.seeProjects}</a></p>
+  </article>
+</Base>
+<style>
+  .cover { width: 100%; border: var(--wall) solid var(--ink); max-height: 720px; object-fit: cover; }
+  .cols { display: grid; gap: 32px; padding-block: 40px; }
+  dl > div { border-top: 1px solid var(--line); padding-block: 12px; display: flex; gap: 24px; justify-content: space-between; }
+  dt { color: var(--muted); }
+  .images { display: grid; gap: 16px; margin-bottom: 32px; }
+  .images img { width: 100%; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 4fr 8fr; gap: 64px; align-items: start; } .images { grid-template-columns: 1fr 1fr; align-items: start; } }
+</style>

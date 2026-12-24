@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { media } from '../lib/media';
+import { localPath, pick, type Lang } from '../lib/site';
+interface Props { lang: Lang; projects: CollectionEntry<'projects'>[]; heading?: 'h2' | 'h3' }
+const { lang, projects, heading: Heading = 'h2' } = Astro.props;
+---
+<ul>
+  {projects.map(({ id, data }) => {
+    const cover = media(data.cover);
+    return (
+      <li>
+        <a href={localPath(lang, `/projects/${id}/`)}>
+          {cover && <Image src={cover} alt="" widths={[480, 800, 1200]} sizes="(min-width: 760px) 50vw, 100vw" format="webp" loading="lazy" />}
+          <Heading>{pick(data.title, lang)}</Heading>
+        </a>
+        <p class="muted">{[pick(data.location, lang), data.year].filter(Boolean).join(lang === 'ar' ? '، ' : ', ')}</p>
+        <p>{pick(data.summary, lang)}</p>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  ul { display: grid; gap: 48px 32px; }
+  li { display: grid; gap: 8px; align-content: start; border-top: var(--wall) solid var(--ink); padding-top: 16px; }
+  a { text-decoration: none; display: grid; gap: 16px; }
+  a:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 1px; }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (min-width: 760px) { ul { grid-template-columns: 1fr 1fr; } }
+</style>

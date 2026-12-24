@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui } from '../../lib/i18n';
+import { langPaths, localPath, settings, type Lang } from '../../lib/site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const ga = Boolean(settings.analyticsId);
+---
+<Base lang={lang} path="/privacy/" {...t.meta.privacy} crumbs={[{ name: t.h1.privacy, path: localPath(lang, '/privacy/') }]}>
+  <div class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.privacy}</h1></header>
+    {lang === 'ar' ? (
+      <div class="prose">
+        <h2>رسائل التواصل</h2>
+        <p>نموذج التواصل لا يحفظ رسالتك على هذا الموقع. عند الضغط على الإرسال يُفتح واتساب أو تطبيق البريد لديك، وتخضع الرسالة لسياسة ذلك التطبيق.</p>
+        <h2>الإحصاءات</h2>
+        {ga ? <p>يستخدم الموقع Google Analytics لمعرفة الصفحات الأكثر زيارة. لا يبدأ عمله ولا تُحفظ ملفات تعريف الارتباط الخاصة به إلا بعد موافقتك، ويمكنك تغيير اختيارك من «{t.consent.change}» أسفل كل صفحة.</p> : <p>لا يستخدم الموقع حالياً أي أداة إحصاءات أو تتبع.</p>}
+        <h2>الفيديوهات والروابط الخارجية</h2>
+        <p>قد تُحمّل الصور المصغرة لفيديوهات YouTube من خوادم Google، ولا يُحمّل المشغّل إلا عند الضغط على التشغيل. الروابط إلى المواقع الأخرى تخضع لسياسات تلك المواقع.</p>
+        <h2>الاستضافة</h2>
+        <p>قد تسجل شركة الاستضافة بيانات تقنية مثل عنوان IP ونوع المتصفح لأغراض الأمان وتشغيل الموقع.</p>
+      </div>
+    ) : (
+      <div class="prose">
+        <h2>Contact messages</h2>
+        <p>The contact form does not store your message on this site. Pressing send opens WhatsApp or your email app, and that app's own policy applies to the message.</p>
+        <h2>Analytics</h2>
+        {ga ? <p>This site uses Google Analytics to see which pages are visited most. It does not start, and sets no cookies, until you agree. You can change your choice under “{t.consent.change}” at the bottom of every page.</p> : <p>This site currently uses no analytics or tracking tools.</p>}
+        <h2>Videos and external links</h2>
+        <p>Thumbnails of YouTube videos may load from Google's servers. The player itself loads only when you press play. Links to other sites are covered by those sites' policies.</p>
+        <h2>Hosting</h2>
+        <p>The hosting company may log technical data such as your IP address and browser type to secure and run the site.</p>
+      </div>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,152 @@
+---
+import '../styles/global.css';
+import kufi from '@fontsource-variable/reem-kufi/files/reem-kufi-arabic-wght-normal.woff2?url';
+import jost from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import { media } from '../lib/media';
+import { NAME, absolute, launched, localPath, profile, settings, socials, type Lang } from '../lib/site';
+import { pageGraph, type Crumb } from '../lib/schema';
+import { sections, ui, type Section } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** Path without the language prefix, e.g. "/about/". */
+  path: string;
+  title: string;
+  description: string;
+  section?: Section;
+  schemaType?: string;
+  schemaExtra?: Record<string, unknown>;
+  crumbs?: Crumb[];
+  /** Set to false when this page has no counterpart in the other language. */
+  translated?: boolean;
+  noindex?: boolean;
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
+}
+const { lang, path, title, description, section, schemaType = 'WebPage', schemaExtra, crumbs = [], translated = true, noindex = false, ogType = 'website', ogImage } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const here = absolute(localPath(lang, path));
+const indexable = launched && !noindex;
+const portrait = media(profile.portrait);
+const personImage = portrait && (await getImage({ src: portrait, width: Math.min(1200, portrait.width), format: 'jpg' })).src;
+const graph = pageGraph({ lang, path, type: schemaType, title, description, personImage, crumbs: crumbs.length ? [{ name: t.home, path: localPath(lang) }, ...crumbs] : [], extra: schemaExtra });
+const otherHref = translated ? localPath(other, path) : localPath(other, section ? `/${section}/` : '/');
+const analyticsId = launched && /^G-[A-Z0-9]+$/.test(settings.analyticsId) ? settings.analyticsId : '';
+const csp = [
+  "default-src 'self'", "script-src 'self' https://www.googletagmanager.com", "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://i.ytimg.com https://*.google-analytics.com https://*.googletagmanager.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+  'frame-src https://www.youtube-nocookie.com', "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+].join('; ');
+const links = socials.filter((s) => s.url);
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={NAME[lang]} />
+    <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large' : 'noindex'} />
+    {indexable && <link rel="canonical" href={here} />}
+    {indexable && translated && (
+      <Fragment>
+        <link rel="alternate" hreflang="ar" href={absolute(localPath('ar', path))} />
+        <link rel="alternate" hreflang="en" href={absolute(localPath('en', path))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(localPath('ar', path))} />
+      </Fragment>
+    )}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={`${NAME.ar} | ${NAME.en}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_IQ' : 'en_US'} />
+    {translated && <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_IQ'} />}
+    {launched && <meta property="og:url" content={here} />}
+    <meta property="og:image" content={absolute(ogImage ?? `/og-${lang}.png`)} />
+    {!ogImage && <meta property="og:image:width" content="1200" />}
+    {!ogImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogImage ? title : `${NAME.ar} | ${NAME.en}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {settings.googleVerification && <meta name="google-site-verification" content={settings.googleVerification} />}
+    <meta name="theme-color" content="#f5f0e6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={lang === 'ar' ? kufi : jost} as="font" type="font/woff2" crossorigin />
+    {launched && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
+  </head>
+  <body data-ga={analyticsId || undefined}>
+    <a class="skip" href="#main">{t.skip}</a>
+    {!launched && <p class="setup">{t.setup}</p>}
+    <header class="wrap top">
+      <a class="brand" href={localPath(lang)} aria-label={`${NAME[lang]}, ${t.home}`}>{NAME[lang]}</a>
+      <nav class="wide" aria-label={t.navLabel}>
+        {sections.map((s) => <a href={localPath(lang, `/${s}/`)} aria-current={s === section ? 'page' : undefined}>{t.nav[s]}</a>)}
+      </nav>
+      <a class="lang" href={otherHref} hreflang={other} lang={other}>{t.otherLang}</a>
+      <details class="narrow">
+        <summary>{t.menu}</summary>
+        <nav aria-label={t.navLabel}>
+          {sections.map((s) => <a href={localPath(lang, `/${s}/`)} aria-current={s === section ? 'page' : undefined}>{t.nav[s]}</a>)}
+        </nav>
+      </details>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap foot">
+        <p class="names"><span lang="ar" dir="rtl">{NAME.ar}</span><span lang="en" dir="ltr">{NAME.en}</span></p>
+        <nav aria-label={t.navLabel}>
+          {sections.map((s) => <a href={localPath(lang, `/${s}/`)}>{t.nav[s]}</a>)}
+        </nav>
+        {links.length > 0 && <ul>{links.map((s) => <li><a href={s.url} rel="me noopener" target="_blank" lang="en">{s.label}</a></li>)}</ul>}
+        <p class="legal">
+          <span>© {new Date().getUTCFullYear()} {NAME[lang]}</span>
+          <a href={localPath(lang, '/privacy/')}>{t.privacyLink}</a>
+          {analyticsId && <button type="button" data-consent-open>{t.consent.change}</button>}
+        </p>
+      </div>
+    </footer>
+    {analyticsId && (
+      <div class="consent" role="region" aria-label={t.consent.change} data-consent hidden>
+        <p>{t.consent.text}</p>
+        <button class="button" type="button" data-consent-set="yes">{t.consent.yes}</button>
+        <button class="button" type="button" data-consent-set="no">{t.consent.no}</button>
+      </div>
+    )}
+    <script>import '../scripts/analytics.ts';</script>
+  </body>
+</html>
+<style>
+  .setup { background: var(--brown); color: var(--white); text-align: center; padding: 8px 16px; font-size: 0.95rem; line-height: 1.6; }
+  .top { display: flex; align-items: center; gap: 16px clamp(14px, 3vw, 32px); min-height: 76px; position: relative; }
+  .brand { font: 500 clamp(1.3rem, 5.5vw, 1.6rem)/1.4 var(--display); text-decoration: none; white-space: nowrap; margin-inline-end: auto; }
+  .wide { display: none; gap: 4px; }
+  .wide a { padding: 10px 14px; text-decoration: none; }
+  .wide a:hover { text-decoration: underline; }
+  [aria-current='page'] { box-shadow: inset 0 -3px var(--ink); }
+  .lang { padding: 10px 0; }
+  .narrow summary { list-style: none; cursor: pointer; padding: 8px 12px; border: 2px solid var(--ink); font-weight: 600; }
+  .narrow summary::-webkit-details-marker { display: none; }
+  .narrow[open] summary { background: var(--ink); color: var(--white); }
+  .narrow:not([open]) nav { display: none; }
+  .narrow nav { position: absolute; inset-inline: var(--gutter); top: 100%; z-index: 10; background: var(--white); border: var(--wall) solid var(--ink); display: grid; }
+  .narrow nav a { padding: 14px 20px; text-decoration: none; font: 500 1.35rem/1.4 var(--display); }
+  .narrow nav a + a { border-top: 1px solid var(--line); }
+  .narrow [aria-current='page'] { background: var(--ivory); box-shadow: none; }
+  footer { background: var(--ink); color: var(--ivory); }
+  footer a:hover, footer button:hover { color: var(--white); }
+  .foot { padding-block: 56px 32px; display: grid; gap: 28px; }
+  .names { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font: 400 clamp(2rem, 5.5vw, 4.4rem)/1.35 var(--display); }
+  .foot nav, .foot ul, .legal { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .foot :is(nav, ul, .legal) a { display: inline-block; padding-block: 6px; }
+  .legal { border-top: 1px solid #4b4238; padding-top: 20px; align-items: center; color: #cfc4b3; font-size: 0.95rem; }
+  .legal button { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 0.3em; }
+  .consent { position: fixed; z-index: 15; inset-inline: 0; bottom: 0; background: var(--white); border-top: var(--wall) solid var(--ink); padding: 16px var(--gutter); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+  .consent .button { min-height: 44px; }
+  @media (min-width: 980px) { .wide { display: flex; } .narrow { display: none; } }
+</style>

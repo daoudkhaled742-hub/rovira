@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProjectList from '../../../components/ProjectList.astro';
+import Slot from '../../../components/Slot.astro';
+import { getProjects } from '../../../lib/content';
+import { ui } from '../../../lib/i18n';
+import { langPaths, localPath, type Lang } from '../../../lib/site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const projects = await getProjects();
+---
+<Base lang={lang} path="/projects/" section="projects" {...t.meta.projects} schemaType="CollectionPage" crumbs={[{ name: t.nav.projects, path: localPath(lang, '/projects/') }]}>
+  <div class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.projects}</h1><p class="lead">{t.lead.projects}</p></header>
+    {projects.length ? <ProjectList lang={lang} projects={projects} /> : (
+      <Fragment><p>{t.emptyProjects}</p><br /><Slot where="الأعمال والمشاريع">أضف مشاريعك: الاسم، الموقع، السنة، دورك، والصور</Slot></Fragment>
+    )}
+  </div>
+</Base>

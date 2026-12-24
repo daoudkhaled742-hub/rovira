@@ -1,0 +1,61 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Slot from '../../components/Slot.astro';
+import { getGallery } from '../../lib/content';
+import { media, youtubeId } from '../../lib/media';
+import { ui } from '../../lib/i18n';
+import { langPaths, localPath, pick, type Lang } from '../../lib/site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const items = await Promise.all((await getGallery()).map(async ({ data }) => {
+  const image = media(data.image);
+  return { title: pick(data.title, lang), video: data.video, youtube: youtubeId(data.video), image, full: image && !data.video ? (await getImage({ src: image, width: Math.min(1800, image.width), format: 'webp' })).src : '' };
+}));
+---
+<Base lang={lang} path="/gallery/" section="gallery" {...t.meta.gallery} schemaType="CollectionPage" crumbs={[{ name: t.nav.gallery, path: localPath(lang, '/gallery/') }]}>
+  <div class="wrap page-end">
+    <header class="page-head"><h1>{t.h1.gallery}</h1><p class="lead">{t.lead.gallery}</p></header>
+    {items.length > 0 ? (
+      <ul class="grid">
+        {items.map((i) => (
+          <li>
+            <figure>
+              {i.youtube ? (
+                <button type="button" data-youtube={i.youtube} data-title={i.title} aria-label={`${t.play}: ${i.title}`}>
+                  {i.image ? <Image src={i.image} alt="" widths={[480, 800]} sizes="(min-width: 760px) 33vw, 100vw" format="webp" /> : <img src={`https://i.ytimg.com/vi/${i.youtube}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />}
+                  <span class="tag">{t.play}</span>
+                </button>
+              ) : i.video ? (
+                <a href={i.video} target="_blank" rel="noopener" aria-label={`${t.watch}: ${i.title}`}>
+                  {i.image && <Image src={i.image} alt="" widths={[480, 800]} sizes="(min-width: 760px) 33vw, 100vw" format="webp" />}
+                  <span class="tag">{t.watch}</span>
+                </a>
+              ) : i.image && (
+                <a href={i.full} data-photo={i.title} aria-label={`${t.open}: ${i.title}`}>
+                  <Image src={i.image} alt={i.title} widths={[480, 800]} sizes="(min-width: 760px) 33vw, 100vw" format="webp" />
+                </a>
+              )}
+              <figcaption>{i.title}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    ) : <Fragment><p>{t.emptyGallery}</p><br /><Slot where="معرض الصور والفيديو">ارفع صورك، أو أضف روابط فيديوهاتك من YouTube أو Instagram أو TikTok</Slot></Fragment>}
+  </div>
+  <dialog data-viewer><button class="button" type="button">{t.close}</button><img alt="" /><p></p></dialog>
+</Base>
+<script>import '../../scripts/gallery.ts';</script>
+<style>
+  .grid { display: grid; gap: 32px 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  figure > :is(a, button) { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: var(--brown); position: relative; overflow: hidden; }
+  figure img { width: 100%; height: 100%; object-fit: cover; }
+  figure :global(iframe) { width: 100%; aspect-ratio: 4 / 5; border: 0; background: var(--ink); }
+  .tag { position: absolute; bottom: 0; inset-inline-start: 0; background: var(--ink); color: var(--white); padding: 8px 16px; font-weight: 600; }
+  figcaption { padding-top: 10px; }
+  dialog { border: 0; padding: 16px; background: var(--ink); color: var(--white); max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 12px; }
+  dialog img { max-height: 100%; object-fit: contain; }
+  dialog .button { justify-self: end; border-color: var(--ivory); }
+</style>

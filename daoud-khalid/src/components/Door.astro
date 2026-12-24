@@ -1,0 +1,15 @@
+---
+/** An architect's door symbol set into the bottom wall of a room: it swings open when its link is hovered. */
+---
+<svg class="door" viewBox="0 0 60 65" aria-hidden="true">
+  <rect class="gap" x="0" y="59" width="60" height="6" />
+  <path class="swing" d="M4 4 A56 56 0 0 1 60 60" />
+  <path class="leaf" d="M4 60 V4" />
+</svg>
+<style>
+  .door { position: absolute; bottom: calc(var(--wall) * -1); inset-inline-end: 20px; width: 60px; height: 65px; z-index: 1; pointer-events: none; }
+  .gap { fill: var(--room, var(--ivory)); }
+  .swing { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.45; }
+  .leaf { fill: none; stroke: currentColor; stroke-width: 3; transform-origin: 4px 60px; transform: rotate(62deg); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  :global(a:hover) > .door .leaf, :global(a:focus-visible) > .door .leaf { transform: rotate(0deg); }
+</style>
