@@ -12,3 +12,5 @@ node render.cjs frames rovira -r 0 1305 0 1
 python3 audio.py
 ffmpeg -framerate 30 -i frames/%05d.jpg -i mix.wav -af volume=3.8dB,alimiter=limit=0.84 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest out.mp4
 ```
+
+كارت الصورة وموجات الصوت: `card.html` و`render-card.cjs`. يحتاج `me.jpg` (512×640) و`env.json` (شدة الصوت، 60 قيمة بالثانية)، ويطلع طبقة شفافة تتركب فوق الفيديو بـ ffmpeg overlay.
