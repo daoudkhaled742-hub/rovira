@@ -4,7 +4,7 @@ let sd=7;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
 const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},out=x=>1-Math.pow(1-cl(x),3);
 // زمن المشاهد: غيّرها حتى تلحق التعليق الصوتي
-export const T={a:0,b:4,c:9.2,d:16.4,e:22,f:27.4,g:32,h:39,end:43.5};
+export const T={a:0,b:4,c:9.2,d:15.2,e:20.8,f:25.4,g:29,h:36,end:41};
 const rn=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rn.setSize(W,H);rn.shadowMap.enabled=true;rn.shadowMap.type=THREE.PCFSoftShadowMap;
 rn.toneMapping=THREE.NeutralToneMapping;rn.toneMappingExposure=1.0;document.body.prepend(rn.domElement);
 const sc=new THREE.Scene();sc.background=new THREE.Color('#12463f');const cam=new THREE.PerspectiveCamera(32,W/H,.3,600);
@@ -86,6 +86,7 @@ const hp=plot.clone();hp.rotation.y=.1;hp.scale.setScalar(.36);sc.add(hp);const 
 for(let i=B.length;i--;)if(Math.hypot(B[i].x-HP.x,B[i].z-HP.z)<.56)B[i].h=0;
 // كاميرا: زمن، هدف، مسافة، دوران، ارتفاع
 const K=[[0,3.75,.25,3.1,4.6,42,27],[1.7,3.7,.2,3,6,28,31],[4,1,0,.5,30,14,46],[6.8,0,0,0,47,2,54],[9.2,-5,0,-2,54,26,52],[11.9,-15.5,0,-10.5,64,54,44],[14.4,8.5,0,-12,62,-30,46],[16.4,3,0,-6,54,-8,46],[18.6,0,0,1.5,46,18,38],[21.2,0,0,1.5,50,58,42],[22.8,5,0,8,24,64,27],[26.6,7.4,0,5.8,20,40,25],[28.2,2,.3,8,13,22,24],[31.2,-6.6,.3,4.6,12.5,-28,26],[33.4,-17.2,.2,-8.2,13,-14,38],[38.4,-17.2,.2,-8.0,11.5,10,44],[40.6,-3,0,-3,60,8,54],[45,-3,0,-3,66,14,56]];
+const KM=[[0,0],[14.4,14.4],[16.4,15.2],[22,20.8],[27.4,25.4],[32,29],[39,36],[45,42]];for(const k of K){const i=Math.max(1,KM.findIndex(q=>q[0]>=k[0])),a=KM[i-1],b=KM[i];k[0]=a[1]+(k[0]-a[0])*(b[1]-a[1])/(b[0]-a[0])}
 function key(t,j){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],h=b[0]-a[0],u=cl((t-a[0])/h);const sl=n=>n<=0||n>=K.length-1?0:(()=>{const d0=(K[n][j]-K[n-1][j])/(K[n][0]-K[n-1][0]),d1=(K[n+1][j]-K[n][j])/(K[n+1][0]-K[n][0]);return d0*d1<=0?0:2*d0*d1/(d0+d1)})();const m0=sl(i)*h,m1=sl(i+1)*h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[j]+(u3-u2)*m1}
 // ===== طبقة الورق =====
 const ov=document.getElementById('ov');ov.innerHTML='<div class="ts" id="t1"></div><div class="ts" id="t2"></div><div id="vg"></div><div id="dim"></div>';const P=[];
@@ -106,7 +107,8 @@ pp('المصدر: مديرية التخطيط العمراني بأربيل','',
 else{pp('عقارات داود','',540,640,128,-1,T.h+.5,99,'y',{css:'padding:50px 60px 66px'});pp('تابعنا','r',540,935,78,-1.4,T.h+1.3,99);pp('العقار رؤية، والاختيار حكاية','g',540,1090,54,1,T.h+1.9,99)}
 for(const p of P)if(p.css)p.e.style.cssText+=p.css;
 function setText(q,s){if(q.s!==s){q.s=s;q.e.firstChild.textContent=s}}
-window.draw=t=>{
+const TL=(await (await fetch('tl.json')).json())[BR].A;export function warp(t){const n=TL.length;let i=0;while(i<n-2&&t>TL[i+1][0])i++;const h=k=>TL[k+1][0]-TL[k][0],d=k=>(TL[k+1][1]-TL[k][1])/h(k),sl=k=>k<=0?d(0):k>=n-1?d(n-2):2*d(k-1)*d(k)/(d(k-1)+d(k));const H=h(i),u=cl((t-TL[i][0])/H),u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*TL[i][1]+(u3-2*u2+u)*H*sl(i)+(3*u2-2*u3)*TL[i+1][1]+(u3-u2)*H*sl(i+1)}
+window.draw=rt=>{const t=warp(rt);
  B.forEach((b,i)=>{const k=b.t0<0?1:back((t-b.t0)/.55),g=Math.max(k,0)*(b.h?1:0);QQ.setFromAxisAngle(UP,b.a);M4.compose(V.set(b.x,b.y,b.z),QQ,S.set(b.w*Math.min(g*1.6,1),Math.max(b.h*g,.0001),b.d*Math.min(g*1.6,1)));bm.setMatrixAt(i,M4);M4.compose(V.set(b.x,b.y+.03,b.z),QQ,S.set(b.w*cl(g),1,b.d*cl(g)));sm.setMatrixAt(i,M4)});bm.instanceMatrix.needsUpdate=sm.instanceMatrix.needsUpdate=true;
  const bk=ss(T.d+.2,T.d+3.4,t)*1.06;belt.reveal(bk);TR.forEach((q,i)=>{const g=q.k<0?1:Math.max(0,back((bk-q.k)/.09));M4.compose(V.set(q.x,q.s*.8*g+.05,q.z),QQ.setFromAxisAngle(UP,i),S.setScalar(Math.max(q.s*g,.0001)));tm.setMatrixAt(i,M4)});tm.instanceMatrix.needsUpdate=true;
  const k1=ss(T.e+.1,T.e+2,t),k2=ss(T.e+1.1,T.e+3.2,t);r150.reveal(k1);r200.reveal(k2);

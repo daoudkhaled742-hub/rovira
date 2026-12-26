@@ -3,14 +3,18 @@
 محرك ريلز 9:16 (1080×1920، 30 إطار): مجسّم معماري ثلاثي الأبعاد من الورق، بلقطة كاميرا وحدة، ونصوص على قصاصات ورق.
 
 - `main.js`: المشاهد. أوقاتها بالثابت `T`، ومسار الكاميرا بالمصفوفة `K`، والنصوص بأسطر `pp(...)`.
-- `audio.py`: الموسيقى والمؤثرات، وأوقاتها بالثابت `T` لازم تطابق `main.js`. يحتاج numpy.
+- `voice.py`: يقص الوقفات من التسجيل، يضبط الصوت، ويكتب `tl.json` (ربط زمن الصوت بزمن المشاهد، وشدة الصوت للموجات).
+- `music.py`: الموسيقى، تحتاج `fluidsynth` و`fluid-soundfont-gm` ومكتبة `mido`.
+- `sfx.py <النهاية>`: المؤثرات، تتبع `tl.json`.
+- `render.cjs` و`render-card.cjs`: إطارات الفيديو، وطبقة كارت الصورة الشفافة (تحتاج `me.jpg` بحجم 512×640).
 - النهاية: `rovira` أو `daoud`.
+
+الترتيب: تنقية التسجيل (DeepFilterNet3)، بعدها `voice.py` ثم `music.py` و`sfx.py`، ثم الرندر:
 
 ```
 python3 -m http.server 8099 &
-node render.cjs frames rovira -r 0 1305 0 1
-python3 audio.py
-ffmpeg -framerate 30 -i frames/%05d.jpg -i mix.wav -af volume=3.8dB,alimiter=limit=0.84 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -shortest out.mp4
+node render.cjs frames rovira -r 0 1321 0 1
+node render-card.cjs card rovira 0 1321 0 1
 ```
 
-كارت الصورة وموجات الصوت: `card.html` و`render-card.cjs`. يحتاج `me.jpg` (512×640) و`env.json` (شدة الصوت، 60 قيمة بالثانية)، ويطلع طبقة شفافة تتركب فوق الفيديو بـ ffmpeg overlay.
+بعدها تتركب الطبقات والصوت بـ ffmpeg: الصوت -15.5 LUFS والموسيقى تقريباً -30 وتنخفض تلقائياً ويا الكلام.
