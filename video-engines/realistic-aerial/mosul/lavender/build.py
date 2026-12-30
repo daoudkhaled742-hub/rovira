@@ -207,7 +207,7 @@ pp('وآخر '+n('30')+' ألف أقساط','',540,240,92,0,T.F3+.02,T.G1-.12);p
 pp('شقة بالطابق العاشر','',540,240,96,0,T.G1+.02,T.H1-.12);pp('لو فيلا بحديقة؟','gr',540,395,108,0,T.G2+.02,T.H1-.12,'y',{css:GN});
 pp('اكتبلي رأيك','r',540,240,112,0,T.H1+.02,T.R1-.45,'y');pp('بالتعليقات','',540,395,92,0,T.H1+.75,T.R1-.45,'y');
 const nt=(h,a,b)=>pp(h,'',540,1665,26,0,a,b,'f',{css:'background:rgba(10,18,26,.55);color:#e8edf0;box-shadow:none;border:0;font-weight:500;padding:6px 20px 9px;border-radius:9px'});nt('رسم توضيحي للمقارنة، ما مجمع معين',3.5,T.C1-.15);nt('رسم مستوحى من صور المشروع، السعر حسب ملف الأسعار ويختلف بالموقع',T.C1+.1,T.D1-.15);nt('رسم حسب مخطط البيت بملف المشروع',T.D1,T.E1-.15);nt('رسم توضيحي حسب خريطة المشروع، المسافات تقريبية',T.E1,T.E7-.15);nt('الدفعات حسب جدول المشروع، تأكد من السعر الحالي قبل الشراء',T.E7,T.G1-.15);
-if(BR=='rovira'){const lg=pp('<img src="logo0.png" style="height:330px;display:block">','',540,600,40,0,T.R1-.2,99,'y',{css:'background:rgba(250,246,238,.95);padding:46px 90px'});pp('تابع روڤيرا','r',540,1090,92,0,T.R1+.35,99);pp('لأن التفاصيل تصنع الفرق','g',540,1260,62,0,T.R2,99)}else{
+if(BR=='rovira'){const lg=pp('<img src="logo0.png" style="height:330px;display:block">','',540,500,40,0,T.R1-.2,99,'y',{css:'background:#fff;padding:46px 90px'});pp('تابع روڤيرا','r',540,975,92,0,T.R1+.35,99);pp('لأن التفاصيل تصنع الفرق','g',540,1135,62,0,T.R2,99)}else{
 '''
 o+=seg("pp('عقارات داود'","\n")+"}\nfor(const p of P)if(p.css)p.e.style.cssText+=p.css;\n"
 o+=seg("function setText","const TN=new THREE.Vector3()")
