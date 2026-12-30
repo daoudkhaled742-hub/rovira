@@ -1,7 +1,7 @@
 # نهاية روڤيرا من نفس التسجيل، تنزل بـwR.wav وبـtl.json تحت rovira. بعد voice.py وقبل ending.py
 import sys,json,re,wave,numpy as np
 s=open(sys.argv[2]).read();exec(s[:s.index("src=open('voiceW.py')")])
-J=json.load(open('tl.json'));A=json.loads(json.dumps(J['daoud']));T=A['T'];y=rd('wZ.wav').copy();body=y[:int(T['R1']*sr)-2400];lv=lambda a:np.sqrt(np.mean(a[np.abs(a)>.02]**2))
+J=json.load(open('tl.json'));J['daoud']['T']['G3']=J['daoud']['T']['G4'];json.dump(J,open('tl.json','w'));A=json.loads(json.dumps(J['daoud']));T=A['T'];y=rd('wZ.wav').copy();body=y[:int(T['R1']*sr)-2400];lv=lambda a:np.sqrt(np.mean(a[np.abs(a)>.02]**2))
 sg=[(a-.05,b+.12) for a,b in((74.12,75.56),(76.02,78.46))];z=chain(rd(sys.argv[1]),sg);z*=lv(body)/lv(z);o=0;t=T['R1']-.05;q=int(.012*sr);pos=[]
 for a,b in sg:
     n=int(b*sr)-int(a*sr);w=z[o:o+n].copy();o+=n;w[:q]*=np.linspace(0,1,q);w[-3*q:]*=np.linspace(1,0,3*q);i=int(t*sr);y[i:i+n]+=w;pos.append(round(t+.05,2));t+=b-a+.06
