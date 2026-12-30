@@ -86,8 +86,14 @@ pp('آلاف العوائل','r',540,250,112,0,T.D+.4,T.E-.15,'y');pp('نفس ا
 pp('قزة فخرة','',0,0,70,0,T.D+1.4,T.E+.2,'y',{w:Nv(-1.0,.05,.62),dx:-40,dy:-190,ln:1,mn:640});pp('جليوخان','',0,0,70,0,T.D+2.0,T.E+.2,'y',{w:Nv(1.0,.05,.62),dx:40,dy:130,ln:1,mn:640});
 pp('بس هسه','g',540,250,74,0,T.E+.02,T.F-.2);pp('تغيّر كل شي!','gr',540,385,122,0,T.E+.4,T.F-.18,'y');
 pp('المحكمة','',540,250,104,0,T.F+.02,T.G-.2);pp('ردّت دعوى المعترضين','r',540,420,84,0,T.F+.55,T.G-.18,'y');
-pp('مجلس نينوى','g',540,250,72,0,T.G+.05,T.H1-.25);pp(`<div style="width:600px;color:#22303b"><div style="font-size:58px;text-align:center">كتاب رسمي</div><div style="height:5px;background:#dc6233;margin:12px 0 4px"></div>${ln(90)}${ln(62)}<div style="margin:24px 0 4px;font-size:50px;border:6px solid #5f8a3a;border-radius:14px;padding:4px 14px 16px;text-align:center;color:#3f6d24">نفّذوا السماح بالبناء</div></div>`,'',540,390,40,0,T.G+1.0,T.H1-.22,'y',{css:PPR});
-pp('خلال <b style="font-size:1.55em;color:#ffb03a;line-height:.8">10</b> أيام','',540,800,92,0,T.G+3.35,T.H1-.2,'y');
+pp('القضاء الإداري · 8/12/2026','g',540,600,50,0,T.F+1.25,T.G-.16,'y');
+// صورة الكتاب (doc.jpg و line.jpg ما محفوظة بالمستودع)
+const hl=(id,x,y,w,h)=>`<i id="${id}" style="position:absolute;right:${x}%;top:${y}%;width:${w}%;height:${h}%;background:rgba(255,196,0,.5);mix-blend-mode:multiply;border-radius:8px;transform-origin:right;display:block"></i>`;
+pp('مجلس نينوى','r',540,250,92,0,T.G+.05,T.H1-.25,'y');
+pp(`<div style="position:relative;width:660px;height:903px"><img src="doc.jpg" style="width:100%;height:100%;display:block;border-radius:8px">${hl('h1',29,41.7,43,3.2)}</div>`,'',540,440,40,0,T.G+.72,T.G+2.3,'y',{css:'background:#fff;padding:14px;border-radius:16px'});
+pp('نفّذوا السماح بالبناء','gr',540,440,88,0,T.G+2.25,T.H1-.22,'y');
+pp(`<div style="position:relative;width:930px;height:104px"><img src="line.jpg" style="width:100%;height:100%;display:block;border-radius:6px">${hl('h2',11,57,22.8,40)}</div>`,'',540,610,40,0,T.G+2.6,T.H1-.21,'y',{css:'background:#fff;padding:14px 12px;border-radius:14px'});
+pp('خلال <b style="font-size:1.55em;color:#ffb03a;line-height:.8">10</b> أيام','',540,770,92,0,T.G+3.35,T.H1-.2,'y');
 pp('اللي يمنعك من أرضك','',540,262,86,0,T.H1+.02,T.I-.3);pp('ينحال للقضاء','r',540,420,116,0,T.H2+.02,T.I-.28,'y');
 pp('عندك أرض هناك؟','g',540,250,72,0,T.I+.05,T.J-.2);pp('لا تبيعها بسعر الخوف','r',540,390,90,0,T.I+1.05,T.J-.18,'y');pp('سعر الخوف','',0,0,58,0,T.I+1.35,T.J-.2,'y',{w:Nv(.0,.3,.0),dx:310,dy:40,ln:1,mn:700,css:RD0});
 pp('اللي صبر سنين','',540,262,96,0,T.J+.02,T.K1-.3);pp('يقدر يصبر 10 أيام','r',540,420,92,0,T.J+.95,T.K1-.28,'y');
@@ -124,6 +130,7 @@ o+='''
  WY.forEach(r=>{const u=ss(r.a,r.a+.75,t),e=t<T.L1-.1;r.reveal(u);r.visible=u>0&&e;const v=mix(0,1,u);r.p.visible=u>0&&e;r.p.position.set(mix(r.A[0],r.C[0],v),mix(.36,.16,v)+(.55+.07*r.i)*Math.sin(Math.PI*v)+.1,mix(r.A[1],r.C[1],v));r.p.scale.setScalar(r.i?1:1.35);r.p.rotation.y=NA+(1-u)*5+Math.sin(t*2+r.i)*.25});
  {const u=back((t-T.K2-2.3)/.55);MH.visible=t>T.K2+2.3;const[x,z]=N(0,-.01);MH.position.set(x,0,z);MH.scale.set(.5,Math.max(.5*u,.001),.5)}
  [[pL,-1,T.B2-.1,.085,1],[pR,T.B2+.25,T.C2+.2,.1],[pM,T.K2+.55,T.K2+1.5,.17]].forEach(([g,a,b0,z])=>{const u=(t-a)/.35;g.visible=u>0&&t<b0;g.position.set(g.p.x,g.p.y+(1-out(u))*2+Math.sin(t*3)*.012,g.p.z);g.sz=z});
+ for(const[q,a]of[['h1',T.G+1.25],['h2',T.G+3.2]])document.getElementById(q).style.transform=`scaleX(${out((t-a)/.45)})`;
  document.getElementById('mn').textContent='شهر '+Math.min(12,1+Math.floor(Math.max(0,t-T.C1-.1)*12));
  [...document.getElementById('dy').children].forEach((q,i)=>{const on=t>T.J+1.25+i*.11;q.style.background=on?'#5f8a3a':'rgba(255,255,255,.12)'});document.querySelectorAll('.ck').forEach((q,i)=>{q.style.opacity=cl((t-T.K1-1.2-i*.24)/.15)});{const s='منطقتي بالموصل…';document.getElementById('cm').textContent=s.slice(0,Math.max(1,Math.floor((t-T.L2-.55)*17)))}
 '''
