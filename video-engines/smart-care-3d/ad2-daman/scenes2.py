@@ -143,7 +143,7 @@ class HEAT: # Iraqi summer
     s.sm=glow('sun',(1,.30,.03),0);bpy.ops.mesh.primitive_uv_sphere_add(radius=1.55,segments=64,ring_count=32);s.s=bpy.context.object;s.s.data.materials.append(s.sm)
     for p in s.s.data.polygons:p.use_smooth=True
     s.a=area('sk',(1.6,4.5,4.6),(0,-1,.6),3,3,0,(1,.42,.10));s.f=area('sf',(-4,-6,3),(0,-1,.8),3,3,0,(1,.45,.14))
-    s.m=mat('hot',(.9,.16,.01),.15,0,1,emit=(1,.16,.01),es=.5);s.n=text('80°',1.15,.12,s.m,'l900',.02)
+    s.m=mat('hot',(.95,.95,.95),.15,0,1,emit=(1,.97,.92),es=.55);s.n=text('80°',1.15,.12,s.m,'l900',.02)
   def frame(s,u,t):
     k=sm(t/1.3);s.s.location=(.9,5.6,mix(1.0,3.35,k));setE(s.sm,1.1*k);s.a.data.energy=1500*k;s.f.data.energy=420*k
     q=eo((t-2.2)/.4);s.n.hide_render=t<2.2;s.n.location=(-.12,-3.0,mix(4.2,2.12,q));s.n.rotation_euler=(math.radians(90),0,mix(-1.3,.16,q)-.05*u)
