@@ -1,0 +1,2 @@
+const{chromium}=require('playwright');const fs=require('fs');(async()=>{const[,,a,b,o]=process.argv;fs.mkdirSync(o,{recursive:true});const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+process.cwd()+'/ov.html');await p.evaluate(()=>document.fonts.ready);
+const L=a.includes(',')?a.split(',').map(Number):Array.from({length:b-a},(_,i)=>+a+i);for(const i of L){const any=await p.evaluate(t=>R(t),i/30);if(any)await p.screenshot({path:`${o}/${String(i).padStart(4,'0')}.png`,omitBackground:true})}await br.close()})()
