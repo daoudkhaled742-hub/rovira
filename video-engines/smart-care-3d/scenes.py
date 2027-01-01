@@ -132,8 +132,8 @@ class T: # the face: headlights strike
     bpy.data.objects['Object_16'].data.materials[0]=s.h
   def frame(s,u,t):
     k=(1 if t>.42 else (1 if int(t*30)%4<2 else .1))*(t>.22);k=max(k,.10);setE(s.h,26*k)
-    for a in s.b: a.data.energy=120*k
-    cam(mix((-.25,-5.6,.72),(0,-4.7,.78),sm(u)),(0,-2,.86),46)
+    for a in s.b: a.data.energy=9*k
+    cam(mix((-.5,-7.6,.62),(0,-6.5,.70),sm(u)),(0,-2,.92),44)
 class U: # finale
   def build(s):
     G.build(s)

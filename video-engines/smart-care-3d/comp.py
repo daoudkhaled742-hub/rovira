@@ -15,7 +15,7 @@ def base(i):
     if len(cache)>6: cache.clear()
     x=cv2.resize(cv2.imread(f'full/{i:04d}.png'),(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f4')
     x=np.clip(x+.55*(x-cv2.GaussianBlur(x,(0,0),1.5)),0,255)
-    b,g,r=x[:,:,0],x[:,:,1],x[:,:,2];m=np.maximum(b,g);s=np.clip((r-m)/60,0,1);warm=np.clip((g-b-14)/26,0,1);s=s*(1-warm)  # keep gold, purify red
+    b,g,r=x[:,:,0],x[:,:,1],x[:,:,2];m=np.maximum(b,g);s=np.clip((r-m)/60,0,1);warm=np.clip((g-b-3)/12,0,1) if 1118<=i<=1176 else np.clip((g-b-14)/26,0,1);s=s*(1-warm)  # keep gold, purify red
     x[:,:,0]=b*(1-.78*s);x[:,:,1]=g*(1-.80*s)
     br=cv2.resize(np.clip(x-165,0,255),(W//4,H//4),interpolation=cv2.INTER_AREA);gl=cv2.GaussianBlur(br,(0,0),7)*.55+cv2.GaussianBlur(br,(0,0),26)*.55
     x=x+cv2.resize(gl,(W,H));cache[i]=x
