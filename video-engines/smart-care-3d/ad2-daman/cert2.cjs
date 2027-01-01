@@ -1,0 +1,3 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1050,height:1485}});await p.goto('file://'+process.cwd()+'/cert.html');await p.evaluate(()=>document.fonts.ready);
+console.log(JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.r')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom]}))));
+await p.evaluate(()=>{document.querySelector('img').style.visibility='hidden';document.querySelector('.y').style.visibility='hidden'});await p.screenshot({path:'cert_plain.png'});await b.close()})()

@@ -1,3 +1,4 @@
+import os
 import bpy,math,mathutils
 V=mathutils.Vector
 def mat(n,col=(0,0,0),rough=.3,metal=0,coat=0,coatr=.02,emit=None,es=0,trans=0,ior=1.5,alpha=1):
@@ -8,8 +9,10 @@ def mat(n,col=(0,0,0),rough=.3,metal=0,coat=0,coatr=.02,emit=None,es=0,trans=0,i
   if emit: i['Emission Color'].default_value=(*emit,1);i['Emission Strength'].default_value=es
   return m
 def bsdf(m): return next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED')
-def paint(n='paint',col=(.0022,.0023,.003)):
-  m=mat(n,col,.3,.12,1,.022);t=m.node_tree;b=bsdf(m)
+PAINTS={'black':((.0022,.0023,.003),.12),'white':((.72,.72,.70),.0),'nardo':((.17,.18,.19),.0),'blue':((.006,.035,.20),.55),'red':((.22,.003,.006),.45)}
+def paint(n='paint',col=None):
+  c,me=PAINTS[os.environ.get('CAR','black')]
+  m=mat(n,col or c,.3,me,1,.022);t=m.node_tree;b=bsdf(m)
   # very fine metallic flakes
   tc=t.nodes.new('ShaderNodeTexCoord');vo=t.nodes.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=900
   t.links.new(tc.outputs['Object'],vo.inputs['Vector'])
