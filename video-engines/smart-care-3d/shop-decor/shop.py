@@ -2,6 +2,7 @@
 import sys,os
 import lib,scenes as S0
 from scenes import *
+SIGN=True;COL=True
 def shop(es=9,red=True,sign=True):
   fl=mat('floor',(.3,.3,.3),.16,0,.3,.06);t=fl.node_tree;b=bsdf(fl);N=t.nodes.new
   tc=N('ShaderNodeTexCoord');br=N('ShaderNodeTexBrick');br.offset=0;i=br.inputs
@@ -13,7 +14,7 @@ def shop(es=9,red=True,sign=True):
   mx=N('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;t.links.new(br.outputs['Color'],mx.inputs[6]);t.links.new(rp.outputs[0],mx.inputs[7]);t.links.new(mx.outputs[2],b.inputs['Base Color'])
   mesh('floor',[(-14,-16,0),(14,-16,0),(14,12,0),(-14,12,0)],[(0,1,2,3)],fl)
   g=mat('wall',(.085,.085,.09),.5);lg=mat('lgrey',(.36,.36,.37),.25,0,.6,.05);rd=mat('redp',(.42,.012,.018),.3,0,.5,.06);dk=mat('ceil',(.022,.022,.025),.6);bk=mat('gloss',(.008,.008,.01),.06,0,1)
-  X,Y,Z=5.6,6.2,4.0
+  X,Y,Z=5.6,6.2,4.5
   mesh('back',[(-X,Y,0),(X,Y,0),(X,Y,Z+1),(-X,Y,Z+1)],[(0,1,2,3)],g)
   mesh('left',[(-X,-16,0),(-X,Y,0),(-X,Y,Z+1),(-X,-16,Z+1)],[(0,1,2,3)],g);mesh('right',[(X,-16,0),(X,Y,0),(X,Y,Z+1),(X,-16,Z+1)],[(0,3,2,1)],g)
   mesh('ceil',[(-X,-16,Z),(X,-16,Z),(X,Y,Z),(-X,Y,Z)],[(0,1,2,3)],dk)
@@ -26,9 +27,9 @@ def shop(es=9,red=True,sign=True):
   for x in(-2.55,-1.85,-1.15,-.45,.25): strip(x,-10,x,5.0)
   for k in range(5): strip(1.15+k*.16,4.6-k*.25,1.3+k*1.05,-10)
   # column with lit edges
-  cx,cy=.72,5.0;box('col',(cx,cy,Z/2),(.62,.5,Z),lg,.01)
+  cx,cy=(.72 if COL else 40),5.0;SG=sign and SIGN;box('col',(cx,cy,Z/2),(.62,.5,Z),lg,.01)
   for s in(-1,1): box('ce',(cx+s*.33,cy-.25,Z/2),(.045,.03,Z),led)
-  if sign:
+  if SG:
     o=text('SMART CARE',.36,.012,mat('sg',(.006,.006,.007),.9),'l900',.002);o.location=(cx,cy-.27,2.35);o.rotation_euler=(math.radians(90),math.radians(90),0);o.name='sign';bpy.context.view_layer.update();me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));n=bpy.data.objects.new('signm',me);n.matrix_world=o.matrix_world.copy();bpy.context.scene.collection.objects.link(n);bpy.data.objects.remove(o)
   # back wall: red and grey bands with slanted light cuts
   def slab(p,m,y=Y-.05): mesh('sl',[(x,y,z) for x,z in p],[tuple(range(len(p)))],m)
@@ -49,3 +50,14 @@ def shop(es=9,red=True,sign=True):
   box('dr',(0,-4.3,.002),(11,.24,.006),mat('dr',(.20,.20,.19),.4,.8));
   for k in range(-62,63): box('ds',(k*.085,-4.3,.006),(.035,.17,.004),mat('dk',(.005,.005,.005),.8) if k==-62 else bpy.data.materials['dk'])
 S0.studio=shop
+
+_m=S0.macro
+def macro(dark=True,led=7):
+  """Same curved panel, but it reflects the shop's long strips instead of the hexagons."""
+  t=S0.tube;S0.tube=lambda n,p,r,m,cyc=False:None if n=='hx' else t(n,p,r,m,cyc)
+  try: pm=_m(dark,led)
+  finally: S0.tube=t
+  lm=bpy.data.materials['led']
+  for x in(-9.4,-7.2,-5.0,-2.8,-.6,1.6,3.8,6.0,8.2): tube('hs',[(x,-8,9),(x*.72+.3,34,9)],.10,lm)
+  return pm
+S0.macro=macro
